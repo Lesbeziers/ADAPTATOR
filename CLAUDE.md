@@ -91,6 +91,18 @@ sin `maskCircle`) siguen con su `fill` y su anclaje, porque el sujeto se sale de
 a propósito; MOD N y PERFIL tienen maquetación propia. Sin recorte, el `fill` de
 siempre.
 
+**Franja de clavado.** Por defecto, la pieza entera. AD PAUSE (37 px más abajo, por la
+pastilla de publicidad) y DEST. DOBLE 4 (debajo de la franja verde del texto) llevan
+`recorteClavado: {y, h}` medido por el diseñador. No se deriva de la `focusZone`:
+muchos formatos la tienen más baja y en ellos la regla es la pieza entera.
+
+**Siluetas: se pega el píxel, no el marco.** Arriba va lo más bajo entre el borde del
+recorte y el primer píxel opaco. Si el recorte empieza en zona transparente, pegar el
+marco dejaba la cabeza separada del borde.
+
+**MOD N** coloca el sujeto relativo a su recorte 16:9 (no con un porcentaje fijo, que
+solo valía para un asset) y su IMAGEN BLUR va enlazada al sujeto.
+
 Antes regía "el recorte manda en QUÉ se ve; el `fill` del formato, en CUÁNTO y DÓNDE",
 y medido con Celeste el recorte acababa un 8 % por debajo del borde en casi todos los
 formatos y encogido al 54–88 % en CARÁTULA, CARTEL, MOVIL MUX FONDO o
