@@ -747,9 +747,6 @@ const AutoLayout = (() => {
       textZone:    null,
       focusZone:   { x: 0.000, y: 0.099, w: 1.000, h: 0.478 },
       anchorPoint: { x: 0.50,  y: 0.15  },
-      // Con recorte, se clava a la zona VISIBLE (0–0,577: el resto lo tapa el
-      // mockup), no a la pieza entera. Ver la regla en _applySubject.
-      ventanaRecorte: { y: 0.000, h: 0.577 },
       crop: { fill: 1.55, anchorFraction: 0.00 },
       fit:  { fill: 1.26, anchorFraction: 0.00 },
       scaleModeDefault: 'crop',
@@ -1961,12 +1958,20 @@ const AutoLayout = (() => {
   //
   // ── REGLA VIGENTE (2026-11-23): EL RECORTE VA CLAVADO ──
   // Lo que el diseñador encuadra es lo que sale: el recorte ocupa EXACTAMENTE
-  // el alto de la ventana visible del formato, con su borde superior arriba del
+  // el alto de la PIEZA, con su borde superior arriba del
   // todo, aunque eso agrande el sujeto ("si sale más grande, será el recorte que
   // yo haya elegido"). El formato solo decide la posición HORIZONTAL (centro de
   // su focusZone), porque el recorte no la guarda cuando la imagen es más
-  // estrecha que el marco. Ventana = la pieza entera, o `ventanaRecorte` donde
-  // el mockup tapa parte (hoy solo MOVIL MUX FONDO).
+  // estrecha que el marco. Siempre contra la pieza ENTERA: si la pieza es más
+  // estrecha que el marco de su banda, el recorte se sale por los lados, igual
+  // que se salía en el encuadre.
+  //
+  // Se probó clavar MOVIL MUX FONDO solo a su zona visible (0–0,577, lo demás
+  // lo tapa el mockup) y el diseñador lo descartó el mismo día. Esa
+  // zona es casi cuadrada y el recorte VERTICAL es 9:16, así que cabía entero
+  // a lo ancho y se veía más imagen de la encuadrada por los lados. Clavado a
+  // la pieza entera (0,48, más estrecha que 9:16), el recorte se sale por los
+  // lados igual que en el encuadre: "nada obliga a que no recorte por los lados".
   //
   // Por qué: medido con Celeste, el recorte acababa un 8 % por debajo del borde
   // en la mayoría de formatos (anchorFraction − anchorPoint.y) y encogido al
@@ -1980,7 +1985,7 @@ const AutoLayout = (() => {
   // maquetación propia y no pasan por aquí. Sin recorte, todo como siempre.
   //
   // Sigue siendo UN SOLO CAMINO: es la misma fórmula con otros dos parámetros
-  // (tamaño = ventana, anclaje = borde superior), no un algoritmo aparte.
+  // (tamaño = alto de la pieza, anclaje = borde superior), no un algoritmo aparte.
   //
   // HISTORIA. Hasta el 23-nov regía: "el recorte manda en QUÉ se ve; el `fill`
   // de cada formato manda en CUÁNTO y DÓNDE". Antes existía un
@@ -2006,7 +2011,6 @@ const AutoLayout = (() => {
     const _fs = State.formatSizes[formatName];
     const _esSil = !!(_fs && _fs.maskRect && !_fs.maskCircle);
     const clavado = !!fr && !_esSil;
-    const ventana = cfg.ventanaRecorte || { y: 0, h: 1 };
 
     // fill > 1 → más grande que la focusZone (CROP)
     // fill = 1 → llena exactamente el alto de la focusZone (FIT)
@@ -2022,9 +2026,9 @@ const AutoLayout = (() => {
     const fzH   = H * fz.h;
     // La REFERENCIA ocupa fzH*fill de alto. Con ref.h = 1 (sin recorte) esto es
     // exactamente `fzH * fill`, el cálculo de toda la vida. Clavado: ocupa el
-    // alto de la ventana, ni más ni menos.
+    // alto de la pieza, ni más ni menos.
     const drawH = clavado
-      ? (H * ventana.h) / (ref.h > 0 ? ref.h : 1)
+      ? H / (ref.h > 0 ? ref.h : 1)
       : (fzH * fill) / (ref.h > 0 ? ref.h : 1);
     const drawW = (nw / nh) * drawH;
     const scaleX = (drawW / nw) * 100;
@@ -2064,7 +2068,7 @@ const AutoLayout = (() => {
     // En el caso normal, anchorY es el punto de anclaje en el formato y hay que deshacer el offset
     const cx = anchorX - anchorOnDrawX + drawW / 2;
     const cy = clavado
-      ? H * ventana.y - ref.y * drawH + drawH / 2     // borde sup. del recorte = borde sup. de la ventana
+      ? -ref.y * drawH + drawH / 2                    // borde sup. del recorte = borde sup. de la pieza
       : cfg.anchorEdge === 'top'
         ? anchorY
         : anchorY - anchorOnDrawY + drawH / 2;
