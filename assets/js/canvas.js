@@ -195,7 +195,13 @@ const Canvas = (() => {
   function _layoutTituloFicha() {
     const fs = State.formatSizes['TÍTULO FICHA'];
     if (!fs) return;
-    const title = State.layers.find(l => l.isTitleLayer);
+    // El título ACTIVO de este formato (H, o V si no hay H), no "el primero de
+    // la lista": con dos títulos el primero solía ser el VERTICAL, así que se
+    // colocaba ese mientras se veía y exportaba el horizontal, que se quedaba
+    // con el encaje genérico sobre 2172 px y salía gigante y cortado por la
+    // izquierda en un lienzo de 1410. Visto con Celeste el 2026-11-23.
+    const title = (typeof Formats !== 'undefined' && Formats.getActiveTitleForFormat
+      && Formats.getActiveTitleForFormat('TÍTULO FICHA')) || State.layers.find(l => l.isTitleLayer);
     if (!title || !title.naturalWidth || !title.naturalHeight) return;
     const H = 300, MAXW = 2172, MINW = 10;
     const s  = H / title.naturalHeight;
