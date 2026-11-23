@@ -305,6 +305,14 @@ const AutoLayout = (() => {
   // anchorPoint: punto de interés del asset (cara, objeto principal) en el asset
   // crop:        parámetros de escala en modo CROP
   // fit:         parámetros de escala en modo FIT
+  // Lo común a los cuatro formatos de POLARIS. Ver la sección POLARIS al final
+  // de la tabla para lo que cambia por formato y de dónde sale.
+  const POLARIS_TRAD_BASE = {
+    textZone:    null,
+    anchorPoint: { x: 0.50, y: 0.22 },
+    scaleModeDefault: 'crop',
+  };
+
   const FORMAT_CONFIG = {
     'AD PAUSE': {
       variants: {
@@ -739,6 +747,9 @@ const AutoLayout = (() => {
       textZone:    null,
       focusZone:   { x: 0.000, y: 0.099, w: 1.000, h: 0.478 },
       anchorPoint: { x: 0.50,  y: 0.15  },
+      // Con recorte, se clava a la zona VISIBLE (0–0,577: el resto lo tapa el
+      // mockup), no a la pieza entera. Ver la regla en _applySubject.
+      ventanaRecorte: { y: 0.000, h: 0.577 },
       crop: { fill: 1.55, anchorFraction: 0.00 },
       fit:  { fill: 1.26, anchorFraction: 0.00 },
       scaleModeDefault: 'crop',
@@ -1430,6 +1441,60 @@ const AutoLayout = (() => {
       scaleModeDefault: 'crop',
     },
 
+    // ── POLARIS ─────────────────────────────────────────────
+    // Despejado el 2026-11-23 del proyecto que colocó a mano el diseñador con
+    // los assets sueltos de Celeste (MATERIAL/POLARIS/Referencias_Trad), con
+    // SUS recortes focales. No son sus % copiados: es la zona que reproduce su
+    // colocación, para que valga con otro sujeto y otro recorte.
+    //
+    // ⚠️ Desde el mismo 23-nov el recorte va CLAVADO (ver _applySubject): con
+    // recorte, el sujeto ocupa el alto de la pieza con el borde del recorte
+    // arriba, y de lo de abajo solo cuenta el centro HORIZONTAL. fill y
+    // anchorFraction quedan para cuando no hay recorte.
+    //
+    // En los cuatro, su sujeto llenaba EXACTAMENTE el alto de la pieza con el
+    // recorte de la banda (fill 1,000). Lo que cambia es dónde se ancla:
+    //  · anchorFraction: altura del punto de anclaje (anchorPoint y 0,22, la
+    //    cabeza) en la pieza.
+    //  · centro horizontal del sujeto: la focusZone se hace SIMÉTRICA respecto a
+    //    él y llega al borde más lejano, así que su w pasa de 1 (ver CLAUDE.md).
+    //
+    // `textZone: null` A PROPÓSITO: el título de POLARIS es la composición
+    // Tittle 1x1, SIEMPRE en la misma posición fija y bloqueada que en _BIG
+    // (TITTLE_1X1_POSICION), sin opciones de maquetación. Con una zona, el
+    // encaje de títulos la movería.
+    //
+    // `fondo`: el diseñador tampoco deja el fondo a sangre sin más; ver
+    // _applyBackground. zoom = escala sobre la de sangre; dx/dy = desplazamiento
+    // en fracción del fondo ya escalado. Medidos con su FONDO de 4500x4500.
+    'Background 16x6': {                 // 3840x1440 · banda PANO
+      ...POLARIS_TRAD_BASE,              // sujeto: 123,2 %, X 734, Y 1107
+      focusZone: { x: 0, y: 0, w: 1.3823, h: 1 },          // centro x 0,6911
+      crop: { fill: 1.00, anchorFraction: 0.2576 },
+      fit:  { fill: 1.00, anchorFraction: 0.2576 },
+      fondo: { zoom: 1.0005, dx: 0, dy: -0.0018 },          // 85,6 %, X 0, Y -7
+    },
+    'Portrait 2x3': {                    // 1440x2160 · banda VERTICAL
+      ...POLARIS_TRAD_BASE,              // sujeto: 120 %, X 0, Y 714
+      focusZone: { x: 0, y: 0, w: 1, h: 1 },               // centrado
+      crop: { fill: 1.00, anchorFraction: 0.2506 },
+      fit:  { fill: 1.00, anchorFraction: 0.2506 },
+      fondo: { zoom: 1.4724, dx: -0.1768, dy: -0.1061 },    // 71 %, X -565, Y -339
+    },
+    'Landscape Art 16x9': {              // 3840x2160 · banda 16:9
+      ...POLARIS_TRAD_BASE,              // sujeto: 136,8 %, X 878, Y 1051
+      focusZone: { x: 0, y: 0, w: 1.4573, h: 1 },          // centro x 0,7286
+      crop: { fill: 1.00, anchorFraction: 0.3055 },
+      fit:  { fill: 1.00, anchorFraction: 0.3055 },
+      fondo: { zoom: 1.1688, dx: 0.0193, dy: 0 },           // 100 %, X 87, Y 0
+    },
+    'Small Background 7x5': {            // 1512x1080 · banda 16:9
+      ...POLARIS_TRAD_BASE,              // sujeto: 68,4 %, X 346, Y 551
+      focusZone: { x: 0, y: 0, w: 1.4577, h: 1 },          // centro x 0,7288
+      crop: { fill: 1.00, anchorFraction: 0.3291 },
+      fit:  { fill: 1.00, anchorFraction: 0.3291 },
+      fondo: { zoom: 1.1235, dx: 0.0205, dy: -0.0474 },     // 38 %, X 35, Y -81
+    },
   };
 
   // Estado del motor
@@ -1794,7 +1859,7 @@ const AutoLayout = (() => {
       // formato (fase 4), que lo sobrescribirá donde haya medición. Sin esto el
       // rol caería por todas las ramas y la imagen se quedaría sin colocar.
       if (role === 'background' || role === 'imagen_big') {
-        _applyBackground(formatName, layer, W, H, mirrored);
+        _applyBackground(formatName, layer, W, H, mirrored, cfg.fondo);
         // Enmascarar automáticamente si el formato lo requiere
         if (cfg.autoMaskBackground) {
           if (!State.formatMaskEnabled[formatName]) State.formatMaskEnabled[formatName] = {};
@@ -1852,7 +1917,13 @@ const AutoLayout = (() => {
     _applyBigLayout(formatName, layers);
   }
 
-  function _applyBackground(formatName, layer, W, H, mirrored) {
+  // `fondo` (opcional, por formato en FORMAT_CONFIG): { zoom, dx, dy }.
+  // zoom = escala sobre la de sangre (1 = a sangre); dx/dy = desplazamiento en
+  // fracción del fondo YA escalado. Se expresa así, y no en % y px, para que
+  // valga con fondos de cualquier tamaño. El desplazamiento se RECORTA para
+  // que el fondo siga cubriendo la pieza: nunca se destapa un borde. Sin
+  // `fondo`, el comportamiento de siempre: a sangre y centrado.
+  function _applyBackground(formatName, layer, W, H, mirrored, fondo) {
     const nw = layer.naturalWidth  || W;
     const nh = layer.naturalHeight || H;
 
@@ -1864,15 +1935,18 @@ const AutoLayout = (() => {
     const targetH = H + OVERSCAN * 2;
     const scaleToFitX = targetW / nw;
     const scaleToFitY = targetH / nh;
-    const scaleFactor = Math.max(scaleToFitX, scaleToFitY);
+    const scaleFactor = Math.max(scaleToFitX, scaleToFitY) * (fondo && fondo.zoom > 1 ? fondo.zoom : 1);
     const scaleXpct   = scaleFactor * 100;
     const scaleYpct   = scaleFactor * 100;
 
-    // Centrado — x,y son offsets desde el centro del formato
+    // x,y son offsets desde el centro del formato. Centrado salvo `fondo`.
     const drawW = nw * scaleFactor;
     const drawH = nh * scaleFactor;
-    const x = 0; // centrado horizontal
-    const y = 0; // centrado vertical
+    const holguraX = Math.max(0, (drawW - targetW) / 2);
+    const holguraY = Math.max(0, (drawH - targetH) / 2);
+    const _lim = (v, m) => Math.max(-m, Math.min(m, v));
+    const x = fondo ? _lim((fondo.dx || 0) * drawW * (mirrored ? -1 : 1), holguraX) : 0;
+    const y = fondo ? _lim((fondo.dy || 0) * drawH, holguraY) : 0;
 
     _setParams(formatName, layer.id, {
       x: Math.round(x),
@@ -1885,8 +1959,31 @@ const AutoLayout = (() => {
 
   // `fr` (opcional) es el RECORTE FOCAL del sujeto para la banda de este formato.
   //
-  // REPARTO DE PAPELES, que es lo que se había roto: el recorte manda en QUÉ se
-  // ve; el `fill` de cada formato manda en CUÁNTO y DÓNDE. Antes existía un
+  // ── REGLA VIGENTE (2026-11-23): EL RECORTE VA CLAVADO ──
+  // Lo que el diseñador encuadra es lo que sale: el recorte ocupa EXACTAMENTE
+  // el alto de la ventana visible del formato, con su borde superior arriba del
+  // todo, aunque eso agrande el sujeto ("si sale más grande, será el recorte que
+  // yo haya elegido"). El formato solo decide la posición HORIZONTAL (centro de
+  // su focusZone), porque el recorte no la guarda cuando la imagen es más
+  // estrecha que el marco. Ventana = la pieza entera, o `ventanaRecorte` donde
+  // el mockup tapa parte (hoy solo MOVIL MUX FONDO).
+  //
+  // Por qué: medido con Celeste, el recorte acababa un 8 % por debajo del borde
+  // en la mayoría de formatos (anchorFraction − anchorPoint.y) y encogido al
+  // 54–88 % en CARÁTULA, CARTEL, MOVIL MUX FONDO, Cabecera-Detalle-Movil… "Si
+  // yo decido ahí qué cantidad de imagen se tiene que ver y luego en el formato
+  // no la veo, crea confusión."
+  //
+  // EXCEPCIONES, por decisión del diseñador: las SILUETAS (maskRect sin
+  // maskCircle) siguen con su fill y su anclaje —el sujeto se sale del marco
+  // por arriba a propósito y "lo hacía fenomenal"—. MOD N y PERFIL tienen su
+  // maquetación propia y no pasan por aquí. Sin recorte, todo como siempre.
+  //
+  // Sigue siendo UN SOLO CAMINO: es la misma fórmula con otros dos parámetros
+  // (tamaño = ventana, anclaje = borde superior), no un algoritmo aparte.
+  //
+  // HISTORIA. Hasta el 23-nov regía: "el recorte manda en QUÉ se ve; el `fill`
+  // de cada formato manda en CUÁNTO y DÓNDE". Antes existía un
   // segundo camino (_applySubjectFocal) que, en cuanto había recorte, tiraba por
   // la borda el `fill` afinado formato a formato y hacía un cover genérico sobre
   // la focusZone. Resultado medido con el mismo sujeto: AD PAUSE pasaba del
@@ -1905,6 +2002,11 @@ const AutoLayout = (() => {
     const ap  = cfg.anchorPoint;
     // Referencia de TAMAÑO: el recorte focal si lo hay, si no el asset entero.
     const ref = fr || { x: 0, y: 0, w: 1, h: 1 };
+    // ¿Recorte CLAVADO? Sí con recorte, salvo en las siluetas (ver arriba).
+    const _fs = State.formatSizes[formatName];
+    const _esSil = !!(_fs && _fs.maskRect && !_fs.maskCircle);
+    const clavado = !!fr && !_esSil;
+    const ventana = cfg.ventanaRecorte || { y: 0, h: 1 };
 
     // fill > 1 → más grande que la focusZone (CROP)
     // fill = 1 → llena exactamente el alto de la focusZone (FIT)
@@ -1919,8 +2021,11 @@ const AutoLayout = (() => {
 
     const fzH   = H * fz.h;
     // La REFERENCIA ocupa fzH*fill de alto. Con ref.h = 1 (sin recorte) esto es
-    // exactamente `fzH * fill`, el cálculo de toda la vida.
-    const drawH = (fzH * fill) / (ref.h > 0 ? ref.h : 1);
+    // exactamente `fzH * fill`, el cálculo de toda la vida. Clavado: ocupa el
+    // alto de la ventana, ni más ni menos.
+    const drawH = clavado
+      ? (H * ventana.h) / (ref.h > 0 ? ref.h : 1)
+      : (fzH * fill) / (ref.h > 0 ? ref.h : 1);
     const drawW = (nw / nh) * drawH;
     const scaleX = (drawW / nw) * 100;
     const scaleY = (drawH / nh) * 100;
@@ -1958,9 +2063,11 @@ const AutoLayout = (() => {
     // En anchorEdge:'top', anchorY ya ES el cy calculado directamente
     // En el caso normal, anchorY es el punto de anclaje en el formato y hay que deshacer el offset
     const cx = anchorX - anchorOnDrawX + drawW / 2;
-    const cy = cfg.anchorEdge === 'top'
-      ? anchorY
-      : anchorY - anchorOnDrawY + drawH / 2;
+    const cy = clavado
+      ? H * ventana.y - ref.y * drawH + drawH / 2     // borde sup. del recorte = borde sup. de la ventana
+      : cfg.anchorEdge === 'top'
+        ? anchorY
+        : anchorY - anchorOnDrawY + drawH / 2;
 
     // Offset desde el centro del formato
     const x = cx - W / 2;

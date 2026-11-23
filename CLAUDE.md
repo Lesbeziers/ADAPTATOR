@@ -80,17 +80,27 @@ El usuario define una vez por banda de proporción qué región del sujeto es la
 importante (`FocalFrames`, bandas `VERTICAL · CUADRADO · 16:9 · PANO · ULTRA`,
 deducidas por proporción).
 
-> **El recorte manda en QUÉ se ve. El `fill` de cada formato manda en CUÁNTO y DÓNDE.**
+> **Lo que se encuadra es lo que sale.** Desde el 2026-11-23 el recorte va
+> **clavado**: ocupa exactamente el alto de la ventana visible del formato, con su
+> borde superior arriba del todo, aunque eso agrande el sujeto. El formato solo
+> decide la posición horizontal.
 
-El recorte entra como **referencia de tamaño** en la colocación normal
-(`_applySubject`), **no como un algoritmo alternativo**. Hubo un segundo camino que, en
-cuanto existía recorte, tiraba por la borda el `fill` afinado de cada formato y hacía
-un cover genérico: medido, AD PAUSE pasaba de 145 % a 48 %. Si alguna vez vuelves a
-ver dos caminos para colocar el sujeto, es un bug, no un diseño.
+Ventana = la pieza entera, o `ventanaRecorte` donde el mockup tapa parte (hoy solo
+MOVIL MUX FONDO). **Excepciones, por decisión del diseñador:** las siluetas (`maskRect`
+sin `maskCircle`) siguen con su `fill` y su anclaje, porque el sujeto se sale del marco
+a propósito; MOD N y PERFIL tienen maquetación propia. Sin recorte, el `fill` de
+siempre.
 
-Consecuencia esperada: si recortas una figura de pecho para arriba, en un formato
-ultra wide debe verse ese recorte ocupando el sitio que ocupaba la figura entera — no
-la figura completa otra vez.
+Antes regía "el recorte manda en QUÉ se ve; el `fill` del formato, en CUÁNTO y DÓNDE",
+y medido con Celeste el recorte acababa un 8 % por debajo del borde en casi todos los
+formatos y encogido al 54–88 % en CARÁTULA, CARTEL, MOVIL MUX FONDO o
+Cabecera-Detalle-Movil. El diseñador lo vio como un error: si decide cuánto se ve, debe
+verse eso.
+
+Sigue habiendo **un solo camino** (`_applySubject`): el clavado es la misma fórmula con
+otros dos parámetros. Hubo un segundo algoritmo que, con recorte, hacía un cover
+genérico y tiraba el `fill` afinado (AD PAUSE pasaba de 145 % a 48 %). Si alguna vez
+vuelves a ver dos caminos para colocar el sujeto, es un bug, no un diseño.
 
 **No hay margen superior mínimo, y es deliberado.** Siluetas, FANART MÓVIL y PERFIL
 colocan el sujeto a ras del borde porque ESE es el diseño. Está documentado en
