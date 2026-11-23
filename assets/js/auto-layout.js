@@ -351,6 +351,10 @@ const AutoLayout = (() => {
       fit:  { fill: 1.00, anchorFraction: 0.30 },
       scaleModeDefault: 'crop',
       hasMirror: false,
+      // Recorte clavado 37 px más abajo (37/720), misma escala: medido por el
+      // diseñador con Celeste para despegar la cabeza de la pastilla de
+      // publicidad. Ver "FRANJA DE CLAVADO" junto a _applySubject.
+      recorteClavado: { y: 0.0514, h: 1.0000 },
     },
     'DEST. DOBLE 4': {
       variants: {
@@ -364,6 +368,9 @@ const AutoLayout = (() => {
       focusZone:   { x: 0.030, y: 0.182, w: 0.940, h: 0.818 },
       anchorPoint: { x: 0.50,  y: 0.20  },
       anchorEdge:  'top',
+      // La franja verde de arriba (texto) acaba en y=100 del checker de 548: el
+      // recorte va clavado a lo que queda debajo (100/548 → 548/548).
+      recorteClavado: { y: 0.1825, h: 0.8175 },
       crop: { fill: 1.30, anchorFraction: 0.10 },
       fit:  { fill: 1.00, anchorFraction: 0.15 },
       scaleModeDefault: 'crop',
@@ -887,16 +894,18 @@ const AutoLayout = (() => {
       variants: {
         A: {
           label: 'Sujeto centro / Título abajo',
-          textZone:  { x: 0.030, y: 0.730, w: 0.940, h: 0.130 },
+          textZone:  { x: 0.088, y: 0.730, w: 0.824, h: 0.130 },
           focusZone: { x: 0.030, y: 0.000, w: 0.940, h: 0.870 },
         },
         B: {
           label: 'Sujeto centro / Título arriba',
-          textZone:  { x: 0.030, y: 0.145, w: 0.940, h: 0.130 },
+          textZone:  { x: 0.088, y: 0.145, w: 0.824, h: 0.130 },
           focusZone: { x: 0.030, y: 0.000, w: 0.940, h: 0.870 },
         },
       },
-      textZone:    { x: 0.030, y: 0.730, w: 0.940, h: 0.130 },
+      // El título, dentro del safe del checker CC_V (x de 190 a 1970 sobre 2160):
+      // con el 0,03–0,97 de CARÁTULA V se salía por los lados (2026-11-23).
+      textZone:    { x: 0.088, y: 0.730, w: 0.824, h: 0.130 },
       focusZone:   { x: 0.030, y: 0.000, w: 0.940, h: 0.870 },
       anchorPoint: { x: 0.50,  y: 0.22  },
       crop: { fill: 1.20, anchorFraction: 0.25 },
@@ -1984,6 +1993,17 @@ const AutoLayout = (() => {
   // por arriba a propósito y "lo hacía fenomenal"—. MOD N y PERFIL tienen su
   // maquetación propia y no pasan por aquí. Sin recorte, todo como siempre.
   //
+  // FRANJA DE CLAVADO (`recorteClavado: {y, h}`, en fracciones del alto de la
+  // pieza). Por defecto {0, 1}: la pieza entera, que es la regla. Solo la
+  // llevan los formatos donde el diseñador midió otra cosa (2026-11-23):
+  //   · AD PAUSE: la misma escala, 37 px más abajo, para separar la cabeza de
+  //     la pastilla de publicidad (que acaba en y=24 de la pieza).
+  //   · DEST. DOBLE 4: por debajo de la franja verde reservada al texto (acaba
+  //     en y=100 del checker de 548), así que el recorte entero cabe en 100–548.
+  // NO se usa la focusZone para esto: muchos formatos la tienen más baja que
+  // la pieza (MOVIL MUX FONDO, CARÁTULAS, Cabeceras…) y en ellos la regla
+  // decidida es clavar contra la pieza entera.
+  //
   // Sigue siendo UN SOLO CAMINO: es la misma fórmula con otros dos parámetros
   // (tamaño = alto de la pieza, anclaje = borde superior), no un algoritmo aparte.
   //
@@ -2027,8 +2047,9 @@ const AutoLayout = (() => {
     // La REFERENCIA ocupa fzH*fill de alto. Con ref.h = 1 (sin recorte) esto es
     // exactamente `fzH * fill`, el cálculo de toda la vida. Clavado: ocupa el
     // alto de la pieza, ni más ni menos.
+    const franja = cfg.recorteClavado || { y: 0, h: 1 };
     const drawH = clavado
-      ? H / (ref.h > 0 ? ref.h : 1)
+      ? (H * franja.h) / (ref.h > 0 ? ref.h : 1)
       : (fzH * fill) / (ref.h > 0 ? ref.h : 1);
     const drawW = (nw / nh) * drawH;
     const scaleX = (drawW / nw) * 100;
@@ -2055,8 +2076,16 @@ const AutoLayout = (() => {
     const anchorX = W * fzCx;
     let anchorY;
     if (cfg.anchorEdge === 'top') {
-      // Borde superior del CONTENIDO REAL pegado al borde superior de la focusZone
-      const contentTopInDraw = cb ? cb.y * drawH : 0;
+      // Borde superior del CONTENIDO REAL pegado al borde superior de la focusZone.
+      // Con recorte, el más bajo de los dos: el borde del recorte o el primer
+      // píxel opaco. Si el recorte empieza en zona transparente (el marco VERTICAL
+      // suele dejar aire sobre la cabeza), pegar el recorte dejaba la silueta
+      // separada del borde: DEST. DOBLE 4 SIL con Celeste, 14 px (2026-11-23,
+      // "el píxel, no el bounding box"). Si el recorte corta la cabeza, manda el
+      // recorte, como antes: así quedan todas las demás siluetas medidas.
+      const opaco = layer.contentBounds;
+      const topFrac = fr && opaco ? Math.max(fr.y, opaco.y) : (cb ? cb.y : 0);
+      const contentTopInDraw = topFrac * drawH;
       anchorY = H * fz.y + drawH / 2 - contentTopInDraw;
     } else {
       const fzCy = fz.y + fz.h * scaleCfg.anchorFraction;
@@ -2068,7 +2097,7 @@ const AutoLayout = (() => {
     // En el caso normal, anchorY es el punto de anclaje en el formato y hay que deshacer el offset
     const cx = anchorX - anchorOnDrawX + drawW / 2;
     const cy = clavado
-      ? -ref.y * drawH + drawH / 2                    // borde sup. del recorte = borde sup. de la pieza
+      ? H * franja.y - ref.y * drawH + drawH / 2      // borde sup. del recorte = borde sup. de la franja
       : cfg.anchorEdge === 'top'
         ? anchorY
         : anchorY - anchorOnDrawY + drawH / 2;
@@ -2352,6 +2381,9 @@ const AutoLayout = (() => {
   }
 
   // ── MOD N ─────────────────────────────────────────────────
+  // Medidas de diseño (Celeste, 2026-11-23). Ver _applyModN.
+  const MOD_N_SUJETO = { alto: 2.1505, arriba: -0.0202, cx: 0.7746 };
+  const MOD_N_BLUR   = { escala: 16 / 7, dx: 0.00665, dy: 0.16732 };
   // Formato 386×217 con layout custom: fondo sólido + 4 degradados radiales +
   // 1 lineal + sujeto + duplicado blur + título texto + logo coleccionM SVG.
   async function _applyModN(layers) {
@@ -2368,15 +2400,43 @@ const AutoLayout = (() => {
     // Crear capas auto-generadas (idempotente — respeta las que ya existan)
     const gen = await _ensureModNLayers(subjectLayer);
 
-    // Posicionar sujeto (fijo)
+    // Posicionar sujeto. Antes iba fijo (40 %, x=103, y=126), pero un
+    // porcentaje solo vale para el asset con el que se midió: con Celeste
+    // (3223 px de alto) el diseñador tuvo que bajarlo a 28 % y recolocarlo
+    // (2026-11-23). Lo que se guarda es la ZONA que reproduce su resultado,
+    // medida sobre el recorte de la banda del formato (16:9), igual que el
+    // resto de formatos: el recorte mide 2,1505 veces el alto de la pieza, su
+    // borde superior queda a −0,0202 H (a ras, la cabeza toca arriba) y su
+    // centro horizontal en 0,7746 W. Sin recorte, el asset entero hace de
+    // recorte. Con Celeste da exactamente 28 % / 106 / 290.
+    const nw = subjectLayer.naturalWidth  || 200;
+    const nh = subjectLayer.naturalHeight || 200;
+    const W = fmtSize.w, H = fmtSize.h;
+    const band = (typeof FocalFrames !== 'undefined') ? FocalFrames.bandForFormat(formatName) : null;
+    const ref = (band && FocalFrames.getFrame(subjectLayer.id, band)) || { x: 0, y: 0, w: 1, h: 1 };
+    const drawH = MOD_N_SUJETO.alto * H / (ref.h > 0 ? ref.h : 1);
+    const drawW = drawH * nw / nh;
+    const escala = drawH / nh * 100;
+    const sx = MOD_N_SUJETO.cx * W - (ref.x + ref.w / 2) * drawW + drawW / 2 - W / 2;
+    const sy = MOD_N_SUJETO.arriba * H - ref.y * drawH + drawH / 2 - H / 2;
     _setParams(formatName, subjectLayer.id, {
-      x: 103, y: 126, scaleX: 40, scaleY: 40, rotation: 0,
+      x: Math.round(sx), y: Math.round(sy),
+      scaleX: Math.round(escala * 10) / 10, scaleY: Math.round(escala * 10) / 10, rotation: 0,
     });
 
-    // Posicionar IMAGEN BLUR (fijo)
+    // IMAGEN BLUR: relativa al sujeto, con la relación que dejó el diseñador
+    // (Celeste: sujeto 28 % en 106/290 → blur 64 % en 112/441). Escala ×16/7 y
+    // desplazamiento en fracciones del alto dibujado del sujeto.
+    const escalaBlur = escala * MOD_N_BLUR.escala;
     _setParams(formatName, gen.blur.id, {
-      x: 109, y: 277, scaleX: 76, scaleY: 76, rotation: 0,
+      x: Math.round(sx + MOD_N_BLUR.dx * drawH), y: Math.round(sy + MOD_N_BLUR.dy * drawH),
+      scaleX: Math.round(escalaBlur * 10) / 10, scaleY: Math.round(escalaBlur * 10) / 10, rotation: 0,
     });
+
+    // Enlazadas: si el diseñador mueve o escala una, la otra la sigue.
+    // linkLayers reaprovecha el grupo si el sujeto ya tenía uno (el de su
+    // silueta de PERFIL): en cada formato solo se ve la pareja de ese formato.
+    if (typeof Formats !== 'undefined' && Formats.linkLayers) Formats.linkLayers([subjectLayer.id, gen.blur.id]);
 
     // Ocultar en MOD N: FONDO, composiciones y PNG título importado
     State.layers.forEach(l => {
