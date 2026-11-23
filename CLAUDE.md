@@ -81,12 +81,12 @@ importante (`FocalFrames`, bandas `VERTICAL · CUADRADO · 16:9 · PANO · ULTRA
 deducidas por proporción).
 
 > **Lo que se encuadra es lo que sale.** Desde el 2026-11-23 el recorte va
-> **clavado**: ocupa exactamente el alto de la ventana visible del formato, con su
-> borde superior arriba del todo, aunque eso agrande el sujeto. El formato solo
-> decide la posición horizontal.
+> **clavado**: ocupa exactamente el alto de la pieza, con su borde superior arriba
+> del todo, aunque eso agrande el sujeto. El formato solo decide la posición
+> horizontal. Si la pieza es más estrecha que el marco de su banda, el recorte se sale
+> por los lados, igual que en el encuadre: nada obliga a que quepa a lo ancho.
 
-Ventana = la pieza entera, o `ventanaRecorte` donde el mockup tapa parte (hoy solo
-MOVIL MUX FONDO). **Excepciones, por decisión del diseñador:** las siluetas (`maskRect`
+**Excepciones, por decisión del diseñador:** las siluetas (`maskRect`
 sin `maskCircle`) siguen con su `fill` y su anclaje, porque el sujeto se sale del marco
 a propósito; MOD N y PERFIL tienen maquetación propia. Sin recorte, el `fill` de
 siempre.
