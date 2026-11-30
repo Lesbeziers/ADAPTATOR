@@ -133,6 +133,22 @@
   pointer-events: none;
 }
 
+/* Título sobre el lienzo: nombre completo del formato activo (canvas.js) */
+#lienzo-titulo {
+  position: absolute;
+  font-family: var(--font);
+  font-size: 22px;
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--col-yellow);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  z-index: 5;
+}
+
 /* ── CAPAS EN EL VIEWPORT ─────────────────────────────────── */
 #canvas-area {
   position: relative;

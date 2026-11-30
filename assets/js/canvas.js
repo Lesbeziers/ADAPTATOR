@@ -523,6 +523,8 @@ const Canvas = (() => {
     });
   }
 
+  const LIENZO_MARGEN_SUP = 84;   // hueco para el título sobre el lienzo
+
   function _updateLienzo() {
     if (!State.activeFormat) {
       _lienzo.style.display = 'none';
@@ -530,6 +532,7 @@ const Canvas = (() => {
       const mb = document.getElementById('canvas-mockup-btn');
       if (mb) mb.style.display = 'none';
       _updateRulersAndGuides(); // ocultar reglas/guías (sin esto quedan las del último formato)
+      _updateLienzoTitulo();
       return;
     }
 
@@ -542,6 +545,7 @@ const Canvas = (() => {
       const mb = document.getElementById('canvas-mockup-btn');
       if (mb) mb.style.display = 'none';
       _updateRulersAndGuides(); // ocultar reglas/guías (sin esto quedan las del último formato)
+      _updateLienzoTitulo();
       return;
     }
 
@@ -550,8 +554,10 @@ const Canvas = (() => {
     const displayW = dc ? dc.w : size.w;
     const displayH = dc ? dc.h : size.h;
 
+    // Margen de 40 px alrededor, salvo arriba: ahí se reserva más para el
+    // título del formato (_updateLienzoTitulo).
     const areaW = _area.clientWidth  - 80;
-    const areaH = _area.clientHeight - 80;
+    const areaH = _area.clientHeight - LIENZO_MARGEN_SUP - 40;
 
     const scaleX = areaW / displayW;
     const scaleY = areaH / displayH;
@@ -603,10 +609,11 @@ const Canvas = (() => {
     _lienzo.style.width   = _lienzoW + 'px';
     _lienzo.style.height  = _lienzoH + 'px';
     _lienzo.style.left    = Math.round((_area.clientWidth  - _lienzoW) / 2) + 'px';
-    _lienzo.style.top     = Math.round((_area.clientHeight - _lienzoH) / 2) + 'px';
+    _lienzo.style.top     = LIENZO_MARGEN_SUP + Math.round((areaH - _lienzoH) / 2) + 'px';
 
     _updateTituloFichaHandle();
     _updateRulersAndGuides();
+    _updateLienzoTitulo();
 
     // Fondo verde "chivato" — solo cuando no hay displayContext (con dc lo lleva _contentClip)
     // y solo para formatos que se exportan como JPG (los PNG llevan transparencia).
@@ -751,6 +758,40 @@ const Canvas = (() => {
 
     const label = document.getElementById('lienzo-label');
     if (label) label.textContent = `${size.w} × ${size.h} px`;
+  }
+
+  // Título sobre el lienzo: el nombre completo del formato en el que se está
+  // trabajando (o su etiqueta, si aún no tiene nombre completo). Va en el
+  // margen superior reservado (LIENZO_MARGEN_SUP), centrado sobre él.
+  function _updateLienzoTitulo() {
+    let t = document.getElementById('lienzo-titulo');
+    if (!t) { t = document.createElement('div'); t.id = 'lienzo-titulo'; _area.appendChild(t); }
+    const fmt = State.activeFormat;
+    if (!fmt || _lienzo.style.display === 'none') { t.style.display = 'none'; return; }
+    const F = typeof Formats !== 'undefined' ? Formats : null;
+    t.textContent = (F && F.fullName && F.fullName(fmt)) || (F && F.displayLabel ? F.displayLabel(fmt) : fmt);
+    t.style.display = 'block';
+    t.style.maxWidth = '';
+    t.style.top  = ((parseFloat(_lienzo.style.top) || 0) - t.offsetHeight - 24) + 'px';
+    // Centrado sobre el lienzo.
+    const lx = parseFloat(_lienzo.style.left) || 0;
+    const ancho = t.scrollWidth;
+    let izq = lx + (_lienzoW - ancho) / 2;
+    // En formatos altos el título cae en la fila de los botones flotantes
+    // (OK, ATRIBUTOS A…, GENERAR MOCKUP…). Si choca, se desplaza a la
+    // izquierda lo justo y, si aun así no cabe, se corta con "…".
+    const a = _area.getBoundingClientRect();
+    const arriba = a.top + parseFloat(t.style.top), abajo = arriba + t.offsetHeight;
+    let limite = _area.clientWidth;
+    _area.querySelectorAll(':scope > button, #canvas-auto-controls').forEach(el => {
+      if (getComputedStyle(el).display === 'none') return;
+      const r = el.getBoundingClientRect();
+      if (r.width && r.bottom > arriba && r.top < abajo) limite = Math.min(limite, r.left - a.left);
+    });
+    const margen = 12;
+    if (izq + ancho > limite - margen) izq = Math.max(16, limite - margen - ancho);
+    t.style.left = Math.round(izq) + 'px';
+    if (izq + ancho > limite - margen) t.style.maxWidth = Math.max(0, limite - margen - izq) + 'px';
   }
 
   function _updateAttrsBtn() {

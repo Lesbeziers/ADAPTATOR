@@ -136,6 +136,9 @@ const UI = (() => {
       clearTimeout(timer);
       timer = setTimeout(() => {
         tooltip.textContent = el.dataset.tooltip;
+        // Las pastillas de formato llevan su propia variante (amarilla): el
+        // gris general apenas contrastaba sobre el panel.
+        tooltip.classList.toggle('tt-formato', el.classList.contains('btn-format'));
         const ttW = tooltip.offsetWidth;
         const ttX = Math.max(6, Math.min(e.clientX - ttW / 2, window.innerWidth - ttW - 6));
         tooltip.style.left = ttX + 'px';

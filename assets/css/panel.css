@@ -1758,3 +1758,10 @@ body.layer-dragging * {
   color: var(--col-text);
   letter-spacing: 0.04em;
 }
+
+/* Tooltip de las pastillas de formato: amarillo con línea y texto negros */
+#custom-tooltip.tt-formato {
+  background: var(--col-yellow);
+  border-color: #000;
+  color: #000;
+}

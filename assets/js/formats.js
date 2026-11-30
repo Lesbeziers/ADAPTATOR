@@ -117,6 +117,23 @@ const Formats = (() => {
   };
   function displayLabel(name) { return DISPLAY_LABELS[name] || name; }
 
+  // ── NOMBRES COMPLETOS ─────────────────────────────────────
+  // Nombre oficial de cada formato, según la nueva especificación. Sale en el
+  // tooltip de la pastilla y en el título sobre el lienzo. Igual que las
+  // etiquetas, es SOLO texto visible: la clave interna no cambia (va guardada
+  // en los proyectos). Se rellena por bloques, según el diseñador los valida.
+  // Un formato que aún no está aquí cae a su etiqueta de pastilla.
+  const NOMBRES_COMPLETOS = {
+    // ── GRÁFICA OFICIAL (validado 2026-11-30) ───────────────
+    'CARÁTULA H':    'GRÁFICA CARÁTULA HORIZONTAL',
+    'CARÁTULA V':    'GRÁFICA CARÁTULA VERTICAL',
+    'CARTEL COM. H': 'GRÁFICA CARTEL COMUNICACIÓN HORIZONTAL',
+    'CARTEL COM. V': 'GRÁFICA CARTEL COMUNICACIÓN VERTICAL',
+    'FANART':        'GRÁFICA FANART',
+    'FANART MÓVIL':  'GRÁFICA FANART MÓVIL',
+  };
+  function fullName(name) { return NOMBRES_COMPLETOS[name] || null; }
+
   // Modalidades con nombres de formato largos: TODOS sus botones van a doble
   // ancho (2 por fila). Se hace por modalidad y no formato a formato porque
   // mezclar anchos deja la rejilla descuadrada; así todos los botones miden
@@ -205,12 +222,11 @@ const Formats = (() => {
       }
       const label = displayLabel(formatName);
       btn.textContent = label;
-      // Si la etiqueta está abreviada, el nombre completo y el tamaño se ven al
-      // pasar el ratón (tooltip gestionado por ui.js vía [data-tooltip]).
-      if (label !== formatName) {
-        const s = State.formatSizes?.[formatName];
-        btn.dataset.tooltip = formatName + (s ? ' — ' + s.w + '×' + s.h + ' px' : '');
-      }
+      // Nombre completo al pasar el ratón (tooltip gestionado por ui.js vía
+      // [data-tooltip], en amarillo para las pastillas): el nombre oficial si
+      // ya lo tiene; si no, la clave interna cuando la etiqueta está abreviada.
+      const completo = fullName(formatName) || (label !== formatName ? formatName : null);
+      if (completo) btn.dataset.tooltip = completo;
       btn.dataset.format = formatName;
       if (State.activeFormat === formatName) btn.classList.add('active');
       if (State.formatOk[formatName])        btn.classList.add('done');
@@ -957,7 +973,7 @@ const Formats = (() => {
     if (p && typeof p.then === 'function') p.then(_done); else _done();
   }
 
-  return { init, setActiveFormat, toggleOk, getLayerParams, setLayerParam, resolveVisual, isVisualExclusive, setVisualExclusive, linkLayers, unlinkLayer, refreshGrid: _renderFormatGrid, getTextVariant, setTextVariant, getTextVariantOptions, displayLabel, getTextPair, propagateTextAttributes, isFanartFormat, fanartRoleVisibility, syncMaskAcrossFormats, recomputeMaskForFormat,
+  return { init, setActiveFormat, toggleOk, getLayerParams, setLayerParam, resolveVisual, isVisualExclusive, setVisualExclusive, linkLayers, unlinkLayer, refreshGrid: _renderFormatGrid, getTextVariant, setTextVariant, getTextVariantOptions, displayLabel, fullName, getTextPair, propagateTextAttributes, isFanartFormat, fanartRoleVisibility, syncMaskAcrossFormats, recomputeMaskForFormat,
     isBigMode,
     getActiveTitleForFormat, isActiveTitleForFormat,
     getGuides, hasGuides, areGuidesVisible, areGuidesLocked, isSnapEnabled,
