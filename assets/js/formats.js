@@ -111,20 +111,21 @@ const Formats = (() => {
     // Abreviadas para que quepan en el botón; el nombre completo sale en el
     // tooltip al pasar el ratón. No hace falta repetir "Comercial": ya lo dice
     // el desplegable de modalidad.
-    'Mosaico-Horizontal':                 'MOSAIC HOR',
-    'Mosaico-Vertical':                   'MOSAIC VER',
-    'Modulo-Escritorio':                  'MOD ESCRIT.',
-    'Modulo-Movil':                       'MOD MOVIL',
-    'Cabecera-Detalle-Escritorio':        'CAB. DET. ESCRIT.',
-    'Cabecera-Detalle-Movil':             'CAB. DET. MOVIL',
+    // Validado por el diseñador el 2026-11-30.
+    'Mosaico-Horizontal':                 'MOSAICO HOR.',
+    'Mosaico-Vertical':                   'MOSAICO VER.',
+    'Modulo-Escritorio':                  'MÓDULO ESCRITORIO',
+    'Modulo-Movil':                       'MÓDULO MÓVIL',
+    'Cabecera-Detalle-Escritorio':        'CAB. DETALLE ESCRIT.',
+    'Cabecera-Detalle-Movil':             'CAB. DETALLE MÓVIL',
     'Carrusel-Vertical':                  'CARRUSEL VER.',
     'Carrusel-Horizontal':                'CARRUSEL HOR.',
-    'Cabecera-Slider-Escritorio':         'CAB. SLID. ESCRIT.',
-    'Cabecera-Slider-Movil':              'CAB. SLID. MOVIL.',
-    'Cabecera-Slider-Mediano-Escritorio': 'CAB. SLID. MED. ESCRIT.',
-    'Slider-Mediano-Escritorio':          'SLID. MED. ESCRIT.',
-    'Cabecera-Slider-Mediano-Movil':      'CAB. SLID. MED. MOVIL',
-    'Slider-Mediano-Movil':               'SLID. MED. MOVIL',
+    'Cabecera-Slider-Escritorio':         'CAB. SLIDER ESCRIT.',
+    'Cabecera-Slider-Movil':              'CAB. SLIDER MÓVIL',
+    'Cabecera-Slider-Mediano-Escritorio': 'CAB. SLIDER MED. ESCRIT.',
+    'Slider-Mediano-Escritorio':          'SLIDER MED. ESCRIT.',
+    'Cabecera-Slider-Mediano-Movil':      'CAB. SLIDER MED. MÓVIL',
+    'Slider-Mediano-Movil':               'SLIDER MED. MÓVIL',
 
     // ── POLARIS ──────────────────────────────────────────────
     // "Tittle" con doble t A PROPÓSITO: así viene en la especificación.
@@ -175,6 +176,24 @@ const Formats = (() => {
     'WOW PUBLI':         'BOB WOW PUBLICIDAD',
     'PERFIL':            'BOB PERFIL',
     'TÍTULO FICHA':      'BOB TÍTULO FICHA',
+
+    // ── COMERCIAL (validado 2026-11-30) ─────────────────────
+    // En mayúsculas y minúsculas tal como los dio el diseñador; el título
+    // sobre el lienzo los pasa a mayúsculas por CSS.
+    'Mosaico-Horizontal':                 'Mosaico Horizontal',
+    'Mosaico-Vertical':                   'Mosaico Vertical',
+    'Modulo-Escritorio':                  'Módulo Escritorio',
+    'Modulo-Movil':                       'Módulo Móvil',
+    'Cabecera-Detalle-Escritorio':        'Cabecera Detalle Escritorio',
+    'Cabecera-Detalle-Movil':             'Cabecera Detalle Móvil',
+    'Carrusel-Vertical':                  'Carrusel Vertical',
+    'Carrusel-Horizontal':                'Carrusel Horizontal',
+    'Cabecera-Slider-Escritorio':         'Cabecera Slider Escritorio',
+    'Cabecera-Slider-Movil':              'Cabecera Slider Móvil',
+    'Cabecera-Slider-Mediano-Escritorio': 'Cabecera Slider Mediano Escritorio',
+    'Slider-Mediano-Escritorio':          'Slider Mediano Escritorio',
+    'Cabecera-Slider-Mediano-Movil':      'Cabecera Slider Mediano Móvil',
+    'Slider-Mediano-Movil':               'Slider Mediano Móvil',
   };
   function fullName(name) { return NOMBRES_COMPLETOS[name] || null; }
 
@@ -183,9 +202,10 @@ const Formats = (() => {
   // mezclar anchos deja la rejilla descuadrada; así todos los botones miden
   // igual y las filas quedan alineadas.
   //
-  // Caben de sobra: medido con la fuente real (Apercu Movistar 10px bold), un
-  // botón ancho deja 141 px útiles y la etiqueta más larga
-  // ("CAB. SLID. MED. ESCRIT.") necesita 117 px.
+  // Medido con la fuente real (Apercu Movistar 10px bold): un botón ancho deja
+  // 141 px útiles, unos 22–24 caracteres según las letras. La etiqueta más larga
+  // ("CAB. SLIDER MED. ESCRIT.", 24) cabe a 10 px; la que no quepa baja sola a
+  // 9 px (ver _ajustarPastillas), donde caben unos 25–27.
   const WIDE_MODALITIES = ['comercial', 'polaris'];
 
   // ── MODO IMAGEN BIG ───────────────────────────────────────
