@@ -185,8 +185,7 @@ const Formats = (() => {
   //
   // Caben de sobra: medido con la fuente real (Apercu Movistar 10px bold), un
   // botón ancho deja 141 px útiles y la etiqueta más larga
-  // ("CAB. SLID. MED. ESCRIT.") necesita 117 px. Medido a 10 px; desde que las
-  // pastillas van a 9 px (2026-11-30) sobra todavía más.
+  // ("CAB. SLID. MED. ESCRIT.") necesita 117 px.
   const WIDE_MODALITIES = ['comercial', 'polaris'];
 
   // ── MODO IMAGEN BIG ───────────────────────────────────────
@@ -282,6 +281,34 @@ const Formats = (() => {
       btn.addEventListener('click', () => setActiveFormat(formatName));
       grid.appendChild(btn);
     });
+    _ajustarPastillas();
+  }
+
+  // Las pastillas van a 10 px; solo la que no cabe baja a 9 px (clase
+  // .btn-format--ajustada). Se MIDE en vez de contar caracteres porque el ancho
+  // depende de las letras: "MOVIL MUX FONDO" tiene 15 y ya no cabía a 10 px.
+  // Se repite cada vez que cambia el ancho de la rejilla (p. ej. al volver de
+  // VER TODAS, donde el panel mide 0 y todo parecería desbordar).
+  function _ajustarPastillas() {
+    const grid = document.getElementById('formats-grid');
+    if (!grid) return;
+    grid.querySelectorAll('.btn-format').forEach(btn => {
+      btn.classList.remove('btn-format--ajustada');
+      if (btn.clientWidth > 0 && btn.scrollWidth > btn.clientWidth) {
+        btn.classList.add('btn-format--ajustada');
+      }
+    });
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    const _vigilar = () => {
+      const grid = document.getElementById('formats-grid');
+      if (grid) new ResizeObserver(_ajustarPastillas).observe(grid);
+      // Y al terminar de cargar la tipografía: medida con la de reserva, el
+      // ancho no es el real.
+      if (document.fonts) document.fonts.ready.then(_ajustarPastillas);
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', _vigilar);
+    else _vigilar();
   }
 
   // ── FORMATO ACTIVO ────────────────────────────────────────
