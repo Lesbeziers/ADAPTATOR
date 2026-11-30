@@ -348,14 +348,22 @@ const State = {
       ]
     },
     {
+      // El id NO cambia (va guardado en los proyectos): solo el nombre visible.
       id: 'dispositivos',
-      label: 'Dispositivos',
+      label: 'Plataforma BOB',
+      // Desde el 2026-11-30 incluye los antiguos Módulos Dobles + N (había
+      // destacados repartidos en dos modalidades sin razón) y PERFIL, que venía
+      // de Otros. Orden dado por el diseñador: cada destacado simple va seguido
+      // del doble del mismo número.
       formats: [
-        'AD PAUSE', 'FANART DEST.',
-        'MOD DEST 1', 'MOD DEST 1 SIL', 'MOD DEST 2',
-        'MOD DEST 2 SIL', 'MOD DEST 3', 'MOD DEST 3 SIL', 'MUX4 FONDO',
-        'MOVIL MUX FONDO', 'WEB PUBLI',
-        'WOW PUBLI', 'TÍTULO FICHA'
+        'MUX4 FONDO', 'MOVIL MUX FONDO',
+        'MOD DEST 1', 'MOD DEST 1 SIL', 'DEST. DOBLE 1', 'DEST. DOBLE 1 SIL',
+        'MOD DEST 2', 'MOD DEST 2 SIL', 'DEST. DOBLE 2', 'DEST. DOBLE 2 SIL',
+        'MOD DEST 3', 'MOD DEST 3 SIL', 'DEST. DOBLE 4', 'DEST. DOBLE 4 SIL',
+        'FANART DEST.', 'FANART MOD N',
+        'MOD N', 'MOD N SIL',
+        'AD PAUSE', 'WEB PUBLI', 'WOW PUBLI',
+        'PERFIL', 'TÍTULO FICHA'
       ]
     },
     {
@@ -364,15 +372,6 @@ const State = {
       formats: [
         'CARÁTULA H', 'CARÁTULA V', 'CARTEL COM. H',
         'CARTEL COM. V', 'FANART', 'FANART MÓVIL'
-      ]
-    },
-    {
-      id: 'modulos_dobles',
-      label: 'Módulos Dobles + N',
-      formats: [
-        'DEST. DOBLE 1', 'DEST. DOBLE 1 SIL', 'DEST. DOBLE 2',
-        'DEST. DOBLE 2 SIL', 'DEST. DOBLE 4', 'DEST. DOBLE 4 SIL',
-        'MOD N', 'FANART MOD N', 'MOD N SIL'
       ]
     },
     {
@@ -402,7 +401,7 @@ const State = {
       id: 'otros',
       label: 'Otros',
       formats: [
-        'PERFIL', 'XIAOMI BANNER'
+        'XIAOMI BANNER'
       ]
     }
   ],

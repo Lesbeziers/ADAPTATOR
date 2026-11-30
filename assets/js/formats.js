@@ -87,6 +87,9 @@ const Formats = (() => {
     'MOVIL TXT': 'Smartphone TEXT',
     'MUX4 TXT':  'MUX4 TEXT',
     'COM TITULO H': 'COM. TÍTULO H',
+    // Sin la coletilla "PUBLI" desde el 2026-11-30, a petición del diseñador.
+    'WEB PUBLI': 'WEB',
+    'WOW PUBLI': 'WOW',
 
     // ── COMERCIAL ────────────────────────────────────────────
     // Abreviadas para que quepan en el botón; el nombre completo sale en el
@@ -225,7 +228,11 @@ const Formats = (() => {
       // Nombre completo al pasar el ratón (tooltip gestionado por ui.js vía
       // [data-tooltip], en amarillo para las pastillas): el nombre oficial si
       // ya lo tiene; si no, la clave interna cuando la etiqueta está abreviada.
-      const completo = fullName(formatName) || (label !== formatName ? formatName : null);
+      // Una etiqueta que es la clave con palabras QUITADAS al final (WEB PUBLI →
+      // WEB) no es una abreviatura: es un nombre retirado, y enseñarlo en el
+      // tooltip lo resucitaría.
+      const retirado = formatName.startsWith(label + ' ');
+      const completo = fullName(formatName) || (label !== formatName && !retirado ? formatName : null);
       if (completo) btn.dataset.tooltip = completo;
       btn.dataset.format = formatName;
       if (State.activeFormat === formatName) btn.classList.add('active');

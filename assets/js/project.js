@@ -596,6 +596,13 @@ const Project = (() => {
     State.projectName    = data.projectName    ?? 'Sin título';
     State.activeModality = data.activeModality ?? null;
     State.activeFormat   = data.activeFormat   ?? null;
+    // Proyectos de antes de la reorganización del 2026-11-30: Módulos Dobles + N
+    // se fundió en Plataforma BOB y PERFIL pasó de Otros a Plataforma BOB. La
+    // modalidad guardada puede no existir ya o no contener el formato activo:
+    // manda la modalidad a la que pertenece HOY el formato.
+    const modDelFormato = State.modalities.find(m => m.formats.includes(State.activeFormat));
+    if (modDelFormato) State.activeModality = modDelFormato.id;
+    else if (State.activeModality === 'modulos_dobles') State.activeModality = 'dispositivos';
     State.formatOk       = data.formatOk       ?? {};
     State.formatParams   = data.formatParams   ?? {};
     State.formatMaskEnabled = data.formatMaskEnabled ?? {};
