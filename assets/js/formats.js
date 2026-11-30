@@ -91,6 +91,22 @@ const Formats = (() => {
     'WEB PUBLI': 'WEB',
     'WOW PUBLI': 'WOW',
 
+    // ── PLATAFORMA BOB (validado 2026-11-30) ─────────────────
+    'MOD DEST 1':        'DESTACADO 1',
+    'MOD DEST 1 SIL':    'DESTACADO 1 SIL',
+    'DEST. DOBLE 1':     'DEST DOBLE 1',
+    'DEST. DOBLE 1 SIL': 'DEST DOBLE 1 SIL',
+    'MOD DEST 2':        'DESTACADO 2',
+    'MOD DEST 2 SIL':    'DESTACADO 2 SIL',
+    'DEST. DOBLE 2':     'DEST DOBLE 2',
+    'DEST. DOBLE 2 SIL': 'DEST DOBLE 2 SIL',
+    'MOD DEST 3':        'DESTACADO 3',
+    'MOD DEST 3 SIL':    'DESTACADO 3 SIL',
+    'DEST. DOBLE 4':     'DEST DOBLE 4',
+    'DEST. DOBLE 4 SIL': 'DEST DOBLE 4 SIL',
+    'FANART DEST.':      'FANART DESTACADO',
+    'FANART MOD N':      'FANART COLECCIÓN',
+
     // ── COMERCIAL ────────────────────────────────────────────
     // Abreviadas para que quepan en el botón; el nombre completo sale en el
     // tooltip al pasar el ratón. No hace falta repetir "Comercial": ya lo dice
@@ -134,6 +150,31 @@ const Formats = (() => {
     'CARTEL COM. V': 'GRÁFICA CARTEL COMUNICACIÓN VERTICAL',
     'FANART':        'GRÁFICA FANART',
     'FANART MÓVIL':  'GRÁFICA FANART MÓVIL',
+
+    // ── PLATAFORMA BOB (validado 2026-11-30) ─────────────────
+    'MUX4 FONDO':        'BOB MUX4 FONDO',
+    'MOVIL MUX FONDO':   'BOB SMARTPHONE MUX FONDO',
+    'MOD DEST 1':        'BOB MOD DESTACADO 1',
+    'MOD DEST 1 SIL':    'BOB MOD DESTACADO 1 SILUETA',
+    'DEST. DOBLE 1':     'BOB MOD DESTACADO DOBLE 1',
+    'DEST. DOBLE 1 SIL': 'BOB MOD DESTACADO DOBLE 1 SILUETA',
+    'MOD DEST 2':        'BOB MOD DESTACADO 2',
+    'MOD DEST 2 SIL':    'BOB MOD DESTACADO 2 SILUETA',
+    'DEST. DOBLE 2':     'BOB MOD DESTACADO DOBLE 2',
+    'DEST. DOBLE 2 SIL': 'BOB MOD DESTACADO DOBLE 2 SILUETA',
+    'MOD DEST 3':        'BOB MOD DESTACADO 3',
+    'MOD DEST 3 SIL':    'BOB MOD DESTACADO 3 SILUETA',
+    'DEST. DOBLE 4':     'BOB MOD DESTACADO DOBLE 4',
+    'DEST. DOBLE 4 SIL': 'BOB MOD DESTACADO DOBLE 4 SILUETA',
+    'FANART DEST.':      'BOB FANART DESTACADO',
+    'FANART MOD N':      'BOB FANART COLECCIÓN',
+    'MOD N':             'BOB MOD N',
+    'MOD N SIL':         'BOB MOD N SILUETA',
+    'AD PAUSE':          'BOB AD PAUSE',
+    'WEB PUBLI':         'BOB WEB PUBLICIDAD',
+    'WOW PUBLI':         'BOB WOW PUBLICIDAD',
+    'PERFIL':            'BOB PERFIL',
+    'TÍTULO FICHA':      'BOB TÍTULO FICHA',
   };
   function fullName(name) { return NOMBRES_COMPLETOS[name] || null; }
 
@@ -144,7 +185,8 @@ const Formats = (() => {
   //
   // Caben de sobra: medido con la fuente real (Apercu Movistar 10px bold), un
   // botón ancho deja 141 px útiles y la etiqueta más larga
-  // ("CAB. SLID. MED. ESCRIT.") necesita 117 px.
+  // ("CAB. SLID. MED. ESCRIT.") necesita 117 px. Medido a 10 px; desde que las
+  // pastillas van a 9 px (2026-11-30) sobra todavía más.
   const WIDE_MODALITIES = ['comercial', 'polaris'];
 
   // ── MODO IMAGEN BIG ───────────────────────────────────────

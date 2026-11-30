@@ -110,13 +110,16 @@
 .btn-format {
   grid-column: span 2;
   height: 26px;
-  padding: 0 4px;
+  /* 9 px y 2 px de margen lateral (2026-11-30) para que quepan 16 caracteres:
+     medido en la app, "FANART COLECCIÓN" ocupa 96 px a 9 px con 3 px de margen,
+     justo el ancho del botón; con 2 px le sobran 2. A 10 px no cabía. */
+  padding: 0 2px;
   background: #222222;
   border: 1px solid #333333;
   border-radius: 2px;
   color: #999;
   font-family: var(--font);
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
