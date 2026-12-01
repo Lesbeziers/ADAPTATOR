@@ -375,8 +375,9 @@ const State = {
       ]
     },
     {
+      // El id NO cambia (va guardado en los proyectos): solo el nombre visible.
       id: 'comercial',
-      label: 'Comercial',
+      label: 'Web Comercial',
       formats: [
         'Mosaico-Horizontal', 'Mosaico-Vertical',
         'Modulo-Escritorio', 'Modulo-Movil',
