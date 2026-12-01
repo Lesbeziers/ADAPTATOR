@@ -89,11 +89,14 @@ const Formats = (() => {
     'MUX4 TXT':     'MUX4 TEXTO',
     'COM TITULO H': 'WC SLIDER TÍTULO',
     'Tittle 1x1':   'TITLE 1x1',
+
+    // ── OTROS (validado 2026-12-01) ──────────────────────────
+    'XIAOMI BANNER': 'PARTNERS XIAOMI',
     // Sin la coletilla "PUBLI" desde el 2026-11-30, a petición del diseñador.
     'WEB PUBLI': 'WEB',
     'WOW PUBLI': 'WOW',
 
-    // ── PLATAFORMA BOB (validado 2026-11-30) ─────────────────
+    // ── BOB (validado 2026-11-30) ────────────────────────────
     'MOD DEST 1':        'DESTACADO 1',
     'MOD DEST 1 SIL':    'DESTACADO 1 SIL',
     'DEST. DOBLE 1':     'DEST DOBLE 1',
@@ -154,7 +157,7 @@ const Formats = (() => {
     'FANART':        'GRÁFICA FANART',
     'FANART MÓVIL':  'GRÁFICA FANART MÓVIL',
 
-    // ── PLATAFORMA BOB (validado 2026-11-30) ─────────────────
+    // ── BOB (validado 2026-11-30) ────────────────────────────
     'MUX4 FONDO':        'BOB MUX4 FONDO',
     'MOVIL MUX FONDO':   'BOB SMARTPHONE MUX FONDO',
     'MOD DEST 1':        'BOB MOD DESTACADO 1',
@@ -211,6 +214,9 @@ const Formats = (() => {
     'MOVIL TXT':        'BOB SMARTPHONE MUX TEXTO',
     'COM TITULO H':     'WEB COMERCIAL SLIDER TÍTULO',
     'Tittle 1x1':       'POLARIS EXTRA 1:1',
+
+    // ── OTROS (validado 2026-12-01) ──────────────────────────
+    'XIAOMI BANNER':    'PARTNERS XIAOMI',
   };
   function fullName(name) { return NOMBRES_COMPLETOS[name] || null; }
 

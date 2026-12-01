@@ -350,7 +350,7 @@ const State = {
     {
       // El id NO cambia (va guardado en los proyectos): solo el nombre visible.
       id: 'dispositivos',
-      label: 'Plataforma BOB',
+      label: 'BOB',
       // Desde el 2026-11-30 incluye los antiguos Módulos Dobles + N (había
       // destacados repartidos en dos modalidades sin razón) y PERFIL, que venía
       // de Otros. Orden dado por el diseñador: cada destacado simple va seguido
