@@ -170,7 +170,7 @@ const State = {
     // COM TITULO H — asset de título del pack COMERCIAL. Tamaño CONFIRMADO por
     // los diseñadores (2026-10-29) mirando un pack ya exportado de una serie
     // hecha de forma tradicional. Es el tamaño de ENTREGA, y por tanto también
-    // el de exportación, y se entrega con el nombre 'cabecera-slider-tt'.
+    // el de exportación, y se entrega como 'wc-cab-slider-tt'.
     // Ese "formato" no existe como pieza: ES este título, y estaba duplicado.
     'COM TITULO H':     { w: 1156, h: 348,  maxMB: 0.6  },
     // Tittle 1x1 — título de POLARIS. Lienzo maestro: su composición viaja a
@@ -348,14 +348,22 @@ const State = {
       ]
     },
     {
+      // El id NO cambia (va guardado en los proyectos): solo el nombre visible.
       id: 'dispositivos',
-      label: 'Dispositivos',
+      label: 'BOB',
+      // Desde el 2026-11-30 incluye los antiguos Módulos Dobles + N (había
+      // destacados repartidos en dos modalidades sin razón) y PERFIL, que venía
+      // de Otros. Orden dado por el diseñador: cada destacado simple va seguido
+      // del doble del mismo número.
       formats: [
-        'AD PAUSE', 'FANART DEST.',
-        'MOD DEST 1', 'MOD DEST 1 SIL', 'MOD DEST 2',
-        'MOD DEST 2 SIL', 'MOD DEST 3', 'MOD DEST 3 SIL', 'MUX4 FONDO',
-        'MOVIL MUX FONDO', 'WEB PUBLI',
-        'WOW PUBLI', 'TÍTULO FICHA'
+        'MUX4 FONDO', 'MOVIL MUX FONDO',
+        'MOD DEST 1', 'MOD DEST 1 SIL', 'DEST. DOBLE 1', 'DEST. DOBLE 1 SIL',
+        'MOD DEST 2', 'MOD DEST 2 SIL', 'DEST. DOBLE 2', 'DEST. DOBLE 2 SIL',
+        'MOD DEST 3', 'MOD DEST 3 SIL', 'DEST. DOBLE 4', 'DEST. DOBLE 4 SIL',
+        'FANART DEST.', 'FANART MOD N',
+        'MOD N', 'MOD N SIL',
+        'AD PAUSE', 'WEB PUBLI', 'WOW PUBLI',
+        'PERFIL', 'TÍTULO FICHA'
       ]
     },
     {
@@ -367,17 +375,9 @@ const State = {
       ]
     },
     {
-      id: 'modulos_dobles',
-      label: 'Módulos Dobles + N',
-      formats: [
-        'DEST. DOBLE 1', 'DEST. DOBLE 1 SIL', 'DEST. DOBLE 2',
-        'DEST. DOBLE 2 SIL', 'DEST. DOBLE 4', 'DEST. DOBLE 4 SIL',
-        'MOD N', 'FANART MOD N', 'MOD N SIL'
-      ]
-    },
-    {
+      // El id NO cambia (va guardado en los proyectos): solo el nombre visible.
       id: 'comercial',
-      label: 'Comercial',
+      label: 'Web Comercial',
       formats: [
         'Mosaico-Horizontal', 'Mosaico-Vertical',
         'Modulo-Escritorio', 'Modulo-Movil',
@@ -402,7 +402,7 @@ const State = {
       id: 'otros',
       label: 'Otros',
       formats: [
-        'PERFIL', 'XIAOMI BANNER'
+        'XIAOMI BANNER'
       ]
     }
   ],

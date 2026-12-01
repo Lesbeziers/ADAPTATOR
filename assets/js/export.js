@@ -6,72 +6,73 @@ const Export = (() => {
 
   // ── CONFIGURACIÓN DE FORMATOS ─────────────────────────────
 
+  // `suffix` = NOMBRE DEL FORMATO en el archivo, tal como lo dio el diseñador
+  // (2026-12-01). El nombre completo lo arma _nombreArchivo(): CONTENIDO_FORMATO.ext.
+  // `web: true` = regla de COMERCIAL (todo en minúsculas salvo la primera letra
+  // del contenido). `noExport: true` = el formato no genera archivo.
   const FORMAT_CONFIG = {
-    'AD PAUSE':           { suffix: 'AD_PAUSE',                     type: 'jpg', maxMB: 0.1   },
-    'FANART DEST.':       { suffix: 'FANART_DESTACADO',             type: 'jpg', maxMB: 1.5   },
-    'MOD DEST 1':         { suffix: 'MOD_DESTACADO1',               type: 'jpg', maxMB: 1     },
-    'MOD DEST 1 SIL':     { suffix: 'MOD_DESTACADO1_SIL',           type: 'png', maxMB: 1     },
-    'MOD DEST 2':         { suffix: 'MOD_DESTACADOS2',              type: 'jpg', maxMB: 1     },
-    'MOD DEST 2 SIL':     { suffix: 'MOD_DESTACADOS2_SIL',          type: 'png', maxMB: 1     },
-    'MOD DEST 3':         { suffix: 'MOD_DESTACADO3',               type: 'jpg', maxMB: 1     },
-    'MOD DEST 3 SIL':     { suffix: 'MOD_DESTACADO3_SIL',           type: 'png', maxMB: 1     },
-    'MUX4 FONDO':         { suffix: 'MUX4_FONDO_PUBLI',             type: 'jpg', maxMB: 1.5   },
-    'MUX4 TXT':           { suffix: 'MUX4_TXT_PUBLI',               type: 'png', maxMB: 0.6   },
-    'MOVIL MUX FONDO':    { suffix: 'SMARTPHONE_MUX_FONDO_PUBLI',   type: 'jpg', maxMB: 1.5   },
-    'MOVIL TXT':          { suffix: 'SMARTPHONE_MUX_TXT_PUBLI',     type: 'png', maxMB: 0.6   },
-    'TEXTO HORIZONTAL':   { suffix: 'TEXTO_HORIZONTAL',             type: 'png', maxMB: 0.6   },
-    // El título de COMERCIAL se compone aquí y se entrega como 'cabecera-slider-tt'.
-    'COM TITULO H':       { suffix: 'cabecera-slider-tt', type: 'png', maxMB: 0.6, web: true },
-    'TEXTO VERTICAL':     { suffix: 'TEXTO_VERTICAL',               type: 'png', maxMB: 0.6   },
-    'WEB PUBLI':          { suffix: 'WEB_PUBLI',                    type: 'jpg', maxMB: 1     },
-    'WOW PUBLI':          { suffix: 'WOW_PUBLI',                    type: 'jpg', maxMB: 0.25  },
-    'TÍTULO FICHA':       { suffix: 'TITULO_FICHA',                 type: 'png', maxMB: 0.6   },
-    'CARÁTULA H':         { suffix: 'CARATULA_H',                   type: 'jpg', maxMB: 100   },
-    'CARÁTULA V':         { suffix: 'CARATULA_V',                   type: 'jpg', maxMB: 100   },
-    'CARTEL COM. H':      { suffix: 'CC_H',                         type: 'jpg', maxMB: 100,   dpi: 300 },
-    'CARTEL COM. V':      { suffix: 'CC_V',                         type: 'jpg', maxMB: 100,   dpi: 300 },
-    'FANART':             { suffix: 'FANART',                       type: 'jpg', maxMB: 3     },
-    'FANART MÓVIL':       { suffix: 'FANART_MOVIL',                 type: 'jpg', maxMB: 3     },
-    'DEST. DOBLE 1':      { suffix: 'MOD_DESTACADO_DOBLE1',         type: 'jpg', maxMB: 0.6   },
-    'DEST. DOBLE 1 SIL':  { suffix: 'MOD_DESTACADO_DOBLE1_SIL',     type: 'png', maxMB: 1     },
-    'DEST. DOBLE 2':      { suffix: 'MOD_DESTACADO_DOBLE2',         type: 'jpg', maxMB: 1     },
-    'DEST. DOBLE 2 SIL':  { suffix: 'MOD_DESTACADO_DOBLE2_SIL',     type: 'png', maxMB: 1     },
-    'DEST. DOBLE 4':      { suffix: 'MOD_DESTACADO_DOBLE4',         type: 'jpg', maxMB: 1     },
-    'DEST. DOBLE 4 SIL':  { suffix: 'MOD_DESTACADO_DOBLE4_SIL',     type: 'png', maxMB: 1     },
-    'MOD N':              { suffix: 'MODULO_N',                     type: 'jpg', maxMB: 0.6   },
-    'FANART MOD N':       { suffix: 'FANART_COLECCION',             type: 'jpg', maxMB: 10    },
-    'MOD N SIL':          { suffix: 'MOD_N_SIL',                    type: 'png', maxMB: 0.6   },
-    'PERFIL':             { suffix: 'PERFIL',                       type: 'png', maxMB: 10    },
-    'XIAOMI BANNER':      { suffix: 'XIAOMI_BANNER_MES',            type: 'jpg', maxMB: 10    },
+    'AD PAUSE':           { suffix: 'ADPAUSE',                       type: 'jpg', maxMB: 0.1   },
+    'FANART DEST.':       { suffix: 'FANARTDESTACADO',               type: 'jpg', maxMB: 1.5   },
+    'MOD DEST 1':         { suffix: 'MODDESTACADOS1',                type: 'jpg', maxMB: 1     },
+    'MOD DEST 1 SIL':     { suffix: 'MODDESTACADOS1CONS',            type: 'png', maxMB: 1     },
+    'MOD DEST 2':         { suffix: 'MODDESTACADOS2',                type: 'jpg', maxMB: 1     },
+    'MOD DEST 2 SIL':     { suffix: 'MODDESTACADOS2CONS',            type: 'png', maxMB: 1     },
+    'MOD DEST 3':         { suffix: 'MODDESTACADOS3',                type: 'jpg', maxMB: 1     },
+    'MOD DEST 3 SIL':     { suffix: 'MODDESTACADOS3CONS',            type: 'png', maxMB: 1     },
+    'MUX4 FONDO':         { suffix: 'MUX4FONDO',                     type: 'jpg', maxMB: 1.5   },
+    'MUX4 TXT':           { suffix: 'MUX4TXT',                       type: 'png', maxMB: 0.6   },
+    'MOVIL MUX FONDO':    { suffix: 'SMARTPHONEMUXFONDO',            type: 'jpg', maxMB: 1.5   },
+    'MOVIL TXT':          { suffix: 'SMARTPHONEMUXTXT',              type: 'png', maxMB: 0.6   },
+    'TEXTO HORIZONTAL':   { suffix: 'TEXTO_HORIZONTAL',              type: 'png', maxMB: 0.6, noExport: true },
+    // El título de COMERCIAL se compone aquí y sigue la regla de COMERCIAL (web).
+    'COM TITULO H':       { suffix: 'wc-cab-slider-tt',              type: 'png', maxMB: 0.6, web: true },
+    'TEXTO VERTICAL':     { suffix: 'TEXTO_VERTICAL',                type: 'png', maxMB: 0.6, noExport: true },
+    'WEB PUBLI':          { suffix: 'WEB',                           type: 'jpg', maxMB: 1     },
+    'WOW PUBLI':          { suffix: 'WOW',                           type: 'jpg', maxMB: 0.25  },
+    'TÍTULO FICHA':       { suffix: 'TITULOFICHA',                   type: 'png', maxMB: 0.6   },
+    'CARÁTULA H':         { suffix: 'H',                             type: 'jpg', maxMB: 100   },
+    'CARÁTULA V':         { suffix: 'V',                             type: 'jpg', maxMB: 100   },
+    'CARTEL COM. H':      { suffix: 'CCH',                           type: 'jpg', maxMB: 100,   dpi: 300 },
+    'CARTEL COM. V':      { suffix: 'CCV',                           type: 'jpg', maxMB: 100,   dpi: 300 },
+    'FANART':             { suffix: 'F',                             type: 'jpg', maxMB: 3     },
+    'FANART MÓVIL':       { suffix: 'M',                             type: 'jpg', maxMB: 3     },
+    'DEST. DOBLE 1':      { suffix: 'MODDESTACADODOBLE1',            type: 'jpg', maxMB: 0.6   },
+    'DEST. DOBLE 1 SIL':  { suffix: 'MODDESTDOBLE1CONS',             type: 'png', maxMB: 1     },
+    'DEST. DOBLE 2':      { suffix: 'MODDESTACADODOBLE2',            type: 'jpg', maxMB: 1     },
+    'DEST. DOBLE 2 SIL':  { suffix: 'MODDESTDOBLE2CONS',             type: 'png', maxMB: 1     },
+    'DEST. DOBLE 4':      { suffix: 'MODDESTACADODOBLE4',            type: 'jpg', maxMB: 1     },
+    'DEST. DOBLE 4 SIL':  { suffix: 'MODDESTDOBLE4CONS',             type: 'png', maxMB: 1     },
+    'MOD N':              { suffix: 'MODULON',                       type: 'jpg', maxMB: 0.6   },
+    'FANART MOD N':       { suffix: 'FANARTCOLECCION',               type: 'jpg', maxMB: 10    },
+    'MOD N SIL':          { suffix: 'MODULONCONS',                   type: 'png', maxMB: 0.6   },
+    'PERFIL':             { suffix: 'PERFILES',                      type: 'png', maxMB: 10    },
+    'XIAOMI BANNER':      { suffix: 'XIAOMI',                        type: 'jpg', maxMB: 10    },
 
     // ── COMERCIAL (pack web responsive) ───────────────────────
     // maxMB: 100 = sin límite real por ahora, mismo criterio que CARÁTULA y
     // CARTEL COM. Si producción fija pesos, se cambian aquí y en state.js.
-    'Mosaico-Horizontal':                 { suffix: 'mosaico-horizontal',                 type: 'jpg', maxMB: 100 , web: true },
-    'Mosaico-Vertical':                   { suffix: 'mosaico-vertical',                   type: 'jpg', maxMB: 100 , web: true },
-    'Modulo-Escritorio':                  { suffix: 'modulo-escritorio',                  type: 'jpg', maxMB: 100 , web: true },
-    'Modulo-Movil':                       { suffix: 'modulo-movil',                       type: 'jpg', maxMB: 100 , web: true },
-    'Cabecera-Detalle-Escritorio':        { suffix: 'cabecera-detalle-escritorio',        type: 'jpg', maxMB: 100 , web: true },
-    'Cabecera-Detalle-Movil':             { suffix: 'cabecera-detalle-movil',             type: 'jpg', maxMB: 100 , web: true },
-    'Carrusel-Vertical':                  { suffix: 'carrusel-vertical',                  type: 'jpg', maxMB: 100 , web: true },
-    'Carrusel-Horizontal':                { suffix: 'carrusel-horizontal',                type: 'jpg', maxMB: 100 , web: true },
-    'Cabecera-Slider-Escritorio':         { suffix: 'cabecera-slider-escritorio',         type: 'jpg', maxMB: 100 , web: true },
-    'Cabecera-Slider-Movil':              { suffix: 'cabecera-slider-movil',              type: 'jpg', maxMB: 100 , web: true },
-    'Cabecera-Slider-Mediano-Escritorio': { suffix: 'cabecera-slider-mediano-escritorio', type: 'jpg', maxMB: 100 , web: true },
-    'Slider-Mediano-Escritorio':          { suffix: 'slider-mediano-escritorio',          type: 'jpg', maxMB: 100 , web: true },
-    'Cabecera-Slider-Mediano-Movil':      { suffix: 'cabecera-slider-mediano-movil',      type: 'jpg', maxMB: 100 , web: true },
-    'Slider-Mediano-Movil':               { suffix: 'slider-mediano-movil',               type: 'jpg', maxMB: 100 , web: true },
+    'Mosaico-Horizontal': { suffix: 'wc-mosaico-horizontal',         type: 'jpg', maxMB: 100 , web: true },
+    'Mosaico-Vertical':   { suffix: 'wc-mosaico-vertical',           type: 'jpg', maxMB: 100 , web: true },
+    'Modulo-Escritorio':  { suffix: 'wc-modulo-escritorio',          type: 'jpg', maxMB: 100 , web: true },
+    'Modulo-Movil':       { suffix: 'wc-modulo-movil',               type: 'jpg', maxMB: 100 , web: true },
+    'Cabecera-Detalle-Escritorio': { suffix: 'wc-cab-detalle-escritorio',     type: 'jpg', maxMB: 100 , web: true },
+    'Cabecera-Detalle-Movil': { suffix: 'wc-cab-detalle-movil',          type: 'jpg', maxMB: 100 , web: true },
+    'Carrusel-Vertical':  { suffix: 'wc-carrusel-vertical',          type: 'jpg', maxMB: 100 , web: true },
+    'Carrusel-Horizontal': { suffix: 'wc-carrusel-horizontal',        type: 'jpg', maxMB: 100 , web: true },
+    'Cabecera-Slider-Escritorio': { suffix: 'wc-cab-slider-escritorio',      type: 'jpg', maxMB: 100 , web: true },
+    'Cabecera-Slider-Movil': { suffix: 'wc-cab-slider-movil',           type: 'jpg', maxMB: 100 , web: true },
+    'Cabecera-Slider-Mediano-Escritorio': { suffix: 'wc-cab-slider-med-escritorio',  type: 'jpg', maxMB: 100 , web: true },
+    'Slider-Mediano-Escritorio': { suffix: 'wc-slider-med-escritorio',      type: 'jpg', maxMB: 100 , web: true },
+    'Cabecera-Slider-Mediano-Movil': { suffix: 'wc-cab-slider-med-movil',       type: 'jpg', maxMB: 100 , web: true },
+    'Slider-Mediano-Movil': { suffix: 'wc-slider-med-movil',           type: 'jpg', maxMB: 100 , web: true },
 
     // ── POLARIS ──
-    // Nombre provisional pactado con diseño (2026-11-20): contenido + nombre del
-    // safe con guiones normales, CONSERVANDO las mayúsculas (Celeste-Background-16x6.jpg).
-    // Por eso `web: true` (guiones) pero el sufijo no va en minúsculas como en COMERCIAL.
     // Sin peso máximo. Tittle 1x1 en PNG con transparencia.
-    'Tittle 1x1':           { suffix: 'Tittle-1x1',           type: 'png', maxMB: 100, web: true },
-    'Background 16x6':      { suffix: 'Background-16x6',      type: 'jpg', maxMB: 100, web: true },
-    'Portrait 2x3':         { suffix: 'Portrait-2x3',         type: 'jpg', maxMB: 100, web: true },
-    'Landscape Art 16x9':   { suffix: 'Landscape-Art-16x9',   type: 'jpg', maxMB: 100, web: true },
-    'Small Background 7x5': { suffix: 'Small-Background-7x5', type: 'jpg', maxMB: 100, web: true },
+    'Tittle 1x1':         { suffix: 'POLARIS-TITLE-1X1',             type: 'png', maxMB: 100 },
+    'Background 16x6':    { suffix: 'POLARIS-BACKGROUND-16X6',       type: 'jpg', maxMB: 100 },
+    'Portrait 2x3':       { suffix: 'POLARIS-PORTRAIT-ART-2X3',      type: 'jpg', maxMB: 100 },
+    'Landscape Art 16x9': { suffix: 'POLARIS-LANDSCAPE-ART-16X9',    type: 'jpg', maxMB: 100 },
+    'Small Background 7x5': { suffix: 'POLARIS-BACKGROUND-7X5',        type: 'jpg', maxMB: 100 },
   };
 
   // Formatos con capa de sistema 'mockup' real (no zona de seguridad).
@@ -140,7 +141,9 @@ const Export = (() => {
   // ── MODAL ─────────────────────────────────────────────────
 
   function _showExportModal() {
-    const okFormats = Object.keys(State.formatOk || {}).filter(f => State.formatOk[f]);
+    // Los que llevan `noExport` (TEXTO H/V) no generan archivo aunque estén OK.
+    const okFormats = Object.keys(State.formatOk || {})
+      .filter(f => State.formatOk[f] && !FORMAT_CONFIG[f]?.noExport);
     if (okFormats.length === 0) {
       alert('No hay formatos marcados como OK para exportar.');
       return;
@@ -250,7 +253,7 @@ const Export = (() => {
     btnOk.addEventListener('mouseenter', () => btnOk.style.opacity = '0.85');
     btnOk.addEventListener('mouseleave', () => btnOk.style.opacity = '1');
     btnOk.addEventListener('click', () => {
-      const nombre = (input.value.trim().replace(/[^a-zA-Z0-9_\-áéíóúüñÁÉÍÓÚÜÑ ]/g, '_').replace(/\s+/g, '_')) || 'EXPORT';
+      const nombre = input.value;   // crudo: _nombreArchivo lo normaliza
       overlay.remove();
       _exportZip(nombre, okFormats);
     });
@@ -319,7 +322,7 @@ const Export = (() => {
         }
 
         const sizeMB = blob.size / (1024 * 1024);
-        const filename = `${_webBase(nombre, formatName, cfg)}${cfg.web ? '-' : '_'}${cfg.suffix}.${cfg.type}`;
+        const filename = _nombreArchivo(nombre, formatName, null);
 
         if (cfg.type === 'png' && sizeMB > cfg.maxMB) {
           warnings.push(`⚠️ ${formatName}: ${sizeMB.toFixed(2)}MB supera el límite de ${cfg.maxMB}MB (exportado igualmente)`);
@@ -341,7 +344,7 @@ const Export = (() => {
             const mockCv = await _renderMockupVariantCanvas(formatName, mv.key);
             const mockBlob = mockCv ? await _jpgWithMaxSize(mockCv, 5) : null;
             if (mockBlob) {
-              const mockName = `${_webBase(nombre, formatName, cfg)}${cfg.web ? '-' : '_'}${cfg.suffix}${cfg.web ? '-' : '_'}${cfg.web ? mv.suffix.toLowerCase() : mv.suffix}.jpg`;
+              const mockName = _nombreArchivo(nombre, formatName, mv.suffix, 'jpg');
               zip.file(mockName, await mockBlob.arrayBuffer());
             } else {
               warnings.push(`⚠️ ${formatName} (${mv.suffix}): no se pudo generar el mockup.`);
@@ -362,7 +365,7 @@ const Export = (() => {
 
       const zipBlob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE', compressionOptions: { level: 6 } });
       const url = URL.createObjectURL(zipBlob);
-      const a   = Object.assign(document.createElement('a'), { href: url, download: `${nombre}_EXPORT.zip` });
+      const a   = Object.assign(document.createElement('a'), { href: url, download: `${_contenido(nombre, null, null)}_EXPORT.zip` });
       a.click();
       URL.revokeObjectURL(url);
 
@@ -1349,27 +1352,43 @@ const Export = (() => {
     ctx.closePath();
   }
 
-  // Construye el "base name" del fichero para cada formato.
-  // Caso especial: MOD N y FANART MOD N intercalan fecha (MES3+AA, ej. ENE26) entre nombre y suffix.
-  // Los formatos de COMERCIAL siguen la nomenclatura WEB: minúsculas y guiones
-  // normales, no MAYÚSCULAS_CON_GUION_BAJO como el resto de la herramienta. Lo
-  // pide el CMS. Afecta también al nombre del proyecto: "El ser querido" tiene
-  // que salir como "El-ser-querido", porque un espacio en una URL no vale.
-  function _webBase(nombre, formatName, cfg) {
-    const base = _buildBaseName(nombre, formatName);
-    // Ojo: el nombre del proyecto llega ya saneado con guiones BAJOS, así que
-    // hay que convertir ambos — buscar solo espacios no encuentra nada.
-    return cfg && cfg.web ? base.trim().replace(/[\s_]+/g, '-') : base;
+  // ── NOMBRE DEL ARCHIVO (norma del 2026-12-01) ──────────────
+  // CONTENIDO_FORMATO.ext. Un ÚNICO sitio arma el nombre: el ZIP, los mockups
+  // del ZIP, el botón GENERAR MOCKUP y su vista previa pasan todos por aquí.
+  //  · CONTENIDO = lo que se escribe al exportar, sin tildes ni ñ (nunca deben
+  //    aparecer), con espacios y símbolos convertidos en guiones altos.
+  //  · Regla general: todo en MAYÚSCULAS → ANATOMIA-DE-UN-INSTANTE_CCH.jpg
+  //  · COMERCIAL (`web`): todo en minúsculas salvo la primera letra del
+  //    contenido, lo pide el CMS → Anatomia-de-un-instante_wc-mosaico-horizontal.jpg
+  //  · MOD N y FANART MOD N: mes y año tras el contenido → CELESTE-DIC26_MODULON.jpg
+  //  · El FORMATO es el `suffix` de FORMAT_CONFIG tal cual (salvo en COMERCIAL,
+  //    que va en minúsculas).
+  const FORMATOS_CON_FECHA = ['MOD N', 'FANART MOD N'];
+
+  function _sinTildes(txt) {
+    // NFD separa la letra de su acento (ñ = n + ~) y luego se quita el acento.
+    return String(txt || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   }
 
-  function _buildBaseName(nombre, formatName) {
-    if (formatName === 'FANART MOD N' || formatName === 'MOD N') {
+  function _contenido(raw, formatName, cfg) {
+    let c = _sinTildes(raw).trim()
+      .replace(/[^A-Za-z0-9]+/g, '-')   // espacios, _ y símbolos → guion alto
+      .replace(/^-+|-+$/g, '') || 'EXPORT';
+    if (FORMATOS_CON_FECHA.includes(formatName)) {
       const meses = ['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'];
       const now = new Date();
-      const tag = meses[now.getMonth()] + String(now.getFullYear()).slice(-2);
-      return `${nombre}_${tag}`;
+      c += '-' + meses[now.getMonth()] + String(now.getFullYear()).slice(-2);
     }
-    return nombre;
+    return cfg && cfg.web
+      ? c.charAt(0).toUpperCase() + c.slice(1).toLowerCase()
+      : c.toUpperCase();
+  }
+
+  // `extra`: sufijo de mockup ('MOCKUP', 'MOCKUP_FOCO'…) o null para la pieza.
+  function _nombreArchivo(raw, formatName, extra, ext) {
+    const cfg = FORMAT_CONFIG[formatName] || { suffix: _sinTildes(formatName).replace(/[^A-Za-z0-9]+/g, '-') };
+    const formato = [cfg.suffix, extra].filter(Boolean).join('_');
+    return `${_contenido(raw, formatName, cfg)}_${cfg.web ? formato.toLowerCase() : formato}.${ext || cfg.type}`;
   }
 
   // ── MODAL GENERAR MOCKUP ──────────────────────────────────
@@ -1431,12 +1450,10 @@ const Export = (() => {
     inputWrap.appendChild(label);
     inputWrap.appendChild(input);
 
-    const cfg = FORMAT_CONFIG[formatName];
     const previewName = document.createElement('div');
     previewName.style.cssText = 'font-family:var(--font);font-size:10px;color:#444;background:#0e0e0e;border:1px solid #222;border-radius:2px;padding:8px 10px;';
     const updatePreview = () => {
-      const raw = (input.value.trim().replace(/[^a-zA-Z0-9_\-áéíóúüñÁÉÍÓÚÜÑ ]/g, '_').replace(/\s+/g, '_')) || 'EXPORT';
-      previewName.textContent = `${raw}_${cfg?.suffix || formatName}_MOCKUP.jpg`;
+      previewName.textContent = _nombreArchivo(input.value, formatName, 'MOCKUP', 'jpg');
     };
     input.addEventListener('input', updatePreview);
     updatePreview();
@@ -1469,9 +1486,8 @@ const Export = (() => {
     btnOk.addEventListener('mouseenter', () => btnOk.style.opacity = '0.85');
     btnOk.addEventListener('mouseleave', () => btnOk.style.opacity = '1');
     btnOk.addEventListener('click', () => {
-      const nombre = (input.value.trim().replace(/[^a-zA-Z0-9_\-áéíóúüñÁÉÍÓÚÜÑ ]/g, '_').replace(/\s+/g, '_')) || 'EXPORT';
       overlay.remove();
-      _exportMockupBlob(formatName, nombre);
+      _exportMockupBlob(formatName, input.value);
     });
 
     input.addEventListener('keydown', e => {
@@ -1507,8 +1523,7 @@ const Export = (() => {
       progress.close();
       if (!blob) { alert('No se pudo codificar el JPG del mockup.'); return; }
 
-      const cfg = FORMAT_CONFIG[formatName] || { suffix: formatName.replace(/\s+/g, '_') };
-      const filename = `${baseName}_${cfg.suffix}_MOCKUP.jpg`;
+      const filename = _nombreArchivo(baseName, formatName, 'MOCKUP', 'jpg');
       const url = URL.createObjectURL(blob);
       const a   = Object.assign(document.createElement('a'), { href: url, download: filename });
       a.click();
@@ -1528,5 +1543,6 @@ const Export = (() => {
     isMockupFormat,
     isPngFormat: (name) => FORMAT_CONFIG[name]?.type === 'png',
     generateMockup: _showMockupModal,
+    nombreArchivo: _nombreArchivo,
   };
 })();

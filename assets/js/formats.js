@@ -84,32 +84,57 @@ const Formats = (() => {
   // ── ETIQUETAS VISIBLES ────────────────────────────────────
   // Nombre que ve el usuario. La clave INTERNA del formato no cambia (evita romper refs).
   const DISPLAY_LABELS = {
-    'MOVIL TXT': 'Smartphone TEXT',
-    'MUX4 TXT':  'MUX4 TEXT',
-    'COM TITULO H': 'COM. TÍTULO H',
+    // ── TEXTOS (validado 2026-12-01) ─────────────────────────
+    'MOVIL TXT':    'SMARTPHONE TEXTO',
+    'MUX4 TXT':     'MUX4 TEXTO',
+    'COM TITULO H': 'WC SLIDER TÍTULO',
+    'Tittle 1x1':   'TITLE 1x1',
+
+    // ── OTROS (validado 2026-12-01) ──────────────────────────
+    'XIAOMI BANNER': 'PARTNERS XIAOMI',
+    // Sin la coletilla "PUBLI" desde el 2026-11-30, a petición del diseñador.
+    'WEB PUBLI': 'WEB',
+    'WOW PUBLI': 'WOW',
+
+    // ── BOB (validado 2026-11-30) ────────────────────────────
+    'MOD DEST 1':        'DESTACADO 1',
+    'MOD DEST 1 SIL':    'DESTACADO 1 SIL',
+    'DEST. DOBLE 1':     'DEST DOBLE 1',
+    'DEST. DOBLE 1 SIL': 'DEST DOBLE 1 SIL',
+    'MOD DEST 2':        'DESTACADO 2',
+    'MOD DEST 2 SIL':    'DESTACADO 2 SIL',
+    'DEST. DOBLE 2':     'DEST DOBLE 2',
+    'DEST. DOBLE 2 SIL': 'DEST DOBLE 2 SIL',
+    'MOD DEST 3':        'DESTACADO 3',
+    'MOD DEST 3 SIL':    'DESTACADO 3 SIL',
+    'DEST. DOBLE 4':     'DEST DOBLE 4',
+    'DEST. DOBLE 4 SIL': 'DEST DOBLE 4 SIL',
+    'FANART DEST.':      'FANART DESTACADO',
+    'FANART MOD N':      'FANART COLECCIÓN',
 
     // ── COMERCIAL ────────────────────────────────────────────
     // Abreviadas para que quepan en el botón; el nombre completo sale en el
     // tooltip al pasar el ratón. No hace falta repetir "Comercial": ya lo dice
     // el desplegable de modalidad.
-    'Mosaico-Horizontal':                 'MOSAIC HOR',
-    'Mosaico-Vertical':                   'MOSAIC VER',
-    'Modulo-Escritorio':                  'MOD ESCRIT.',
-    'Modulo-Movil':                       'MOD MOVIL',
-    'Cabecera-Detalle-Escritorio':        'CAB. DET. ESCRIT.',
-    'Cabecera-Detalle-Movil':             'CAB. DET. MOVIL',
+    // Validado por el diseñador el 2026-11-30.
+    'Mosaico-Horizontal':                 'MOSAICO HOR.',
+    'Mosaico-Vertical':                   'MOSAICO VER.',
+    'Modulo-Escritorio':                  'MÓDULO ESCRITORIO',
+    'Modulo-Movil':                       'MÓDULO MÓVIL',
+    'Cabecera-Detalle-Escritorio':        'CAB. DETALLE ESCRIT.',
+    'Cabecera-Detalle-Movil':             'CAB. DETALLE MÓVIL',
     'Carrusel-Vertical':                  'CARRUSEL VER.',
     'Carrusel-Horizontal':                'CARRUSEL HOR.',
-    'Cabecera-Slider-Escritorio':         'CAB. SLID. ESCRIT.',
-    'Cabecera-Slider-Movil':              'CAB. SLID. MOVIL.',
-    'Cabecera-Slider-Mediano-Escritorio': 'CAB. SLID. MED. ESCRIT.',
-    'Slider-Mediano-Escritorio':          'SLID. MED. ESCRIT.',
-    'Cabecera-Slider-Mediano-Movil':      'CAB. SLID. MED. MOVIL',
-    'Slider-Mediano-Movil':               'SLID. MED. MOVIL',
+    'Cabecera-Slider-Escritorio':         'CAB. SLIDER ESCRIT.',
+    'Cabecera-Slider-Movil':              'CAB. SLIDER MÓVIL',
+    'Cabecera-Slider-Mediano-Escritorio': 'CAB. SLIDER MED. ESCRIT.',
+    'Slider-Mediano-Escritorio':          'SLIDER MED. ESCRIT.',
+    'Cabecera-Slider-Mediano-Movil':      'CAB. SLIDER MED. MÓVIL',
+    'Slider-Mediano-Movil':               'SLIDER MED. MÓVIL',
 
     // ── POLARIS ──────────────────────────────────────────────
-    // "Tittle" con doble t A PROPÓSITO: así viene en la especificación.
-    'Tittle 1x1':           'TITTLE 1x1',
+    // La clave interna "Tittle 1x1" lleva doble t porque así venía en la
+    // especificación; el nombre visible (en TEXTOS, arriba) ya va con una.
     'Background 16x6':      'BACKGROUND 16x6',
     'Portrait 2x3':         'PORTRAIT 2x3',
     'Landscape Art 16x9':   'LANDSCAPE ART 16x9',
@@ -117,14 +142,91 @@ const Formats = (() => {
   };
   function displayLabel(name) { return DISPLAY_LABELS[name] || name; }
 
+  // ── NOMBRES COMPLETOS ─────────────────────────────────────
+  // Nombre oficial de cada formato, según la nueva especificación. Sale en el
+  // tooltip de la pastilla y en el título sobre el lienzo. Igual que las
+  // etiquetas, es SOLO texto visible: la clave interna no cambia (va guardada
+  // en los proyectos). Se rellena por bloques, según el diseñador los valida.
+  // Un formato que aún no está aquí cae a su etiqueta de pastilla.
+  const NOMBRES_COMPLETOS = {
+    // ── GRÁFICA OFICIAL (validado 2026-11-30) ───────────────
+    'CARÁTULA H':    'GRÁFICA CARÁTULA HORIZONTAL',
+    'CARÁTULA V':    'GRÁFICA CARÁTULA VERTICAL',
+    'CARTEL COM. H': 'GRÁFICA CARTEL COMUNICACIÓN HORIZONTAL',
+    'CARTEL COM. V': 'GRÁFICA CARTEL COMUNICACIÓN VERTICAL',
+    'FANART':        'GRÁFICA FANART',
+    'FANART MÓVIL':  'GRÁFICA FANART MÓVIL',
+
+    // ── BOB (validado 2026-11-30) ────────────────────────────
+    'MUX4 FONDO':        'BOB MUX4 FONDO',
+    'MOVIL MUX FONDO':   'BOB SMARTPHONE MUX FONDO',
+    'MOD DEST 1':        'BOB MOD DESTACADO 1',
+    'MOD DEST 1 SIL':    'BOB MOD DESTACADO 1 SILUETA',
+    'DEST. DOBLE 1':     'BOB MOD DESTACADO DOBLE 1',
+    'DEST. DOBLE 1 SIL': 'BOB MOD DESTACADO DOBLE 1 SILUETA',
+    'MOD DEST 2':        'BOB MOD DESTACADO 2',
+    'MOD DEST 2 SIL':    'BOB MOD DESTACADO 2 SILUETA',
+    'DEST. DOBLE 2':     'BOB MOD DESTACADO DOBLE 2',
+    'DEST. DOBLE 2 SIL': 'BOB MOD DESTACADO DOBLE 2 SILUETA',
+    'MOD DEST 3':        'BOB MOD DESTACADO 3',
+    'MOD DEST 3 SIL':    'BOB MOD DESTACADO 3 SILUETA',
+    'DEST. DOBLE 4':     'BOB MOD DESTACADO DOBLE 4',
+    'DEST. DOBLE 4 SIL': 'BOB MOD DESTACADO DOBLE 4 SILUETA',
+    'FANART DEST.':      'BOB FANART DESTACADO',
+    'FANART MOD N':      'BOB FANART COLECCIÓN',
+    'MOD N':             'BOB MOD N',
+    'MOD N SIL':         'BOB MOD N SILUETA',
+    'AD PAUSE':          'BOB AD PAUSE',
+    'WEB PUBLI':         'BOB WEB PUBLICIDAD',
+    'WOW PUBLI':         'BOB WOW PUBLICIDAD',
+    'PERFIL':            'BOB PERFIL',
+    'TÍTULO FICHA':      'BOB TÍTULO FICHA',
+
+    // ── COMERCIAL (corregido por el diseñador 2026-12-01) ───
+    'Mosaico-Horizontal':                 'WEB COMERCIAL MOSAICO PIEZA HORIZONTAL',
+    'Mosaico-Vertical':                   'WEB COMERCIAL MOSAICO PIEZA VERTICAL',
+    'Modulo-Escritorio':                  'WEB COMERCIAL MÓDULO DESTACADO ESCRITORIO',
+    'Modulo-Movil':                       'WEB COMERCIAL MÓDULO DESTACADO MÓVIL',
+    'Cabecera-Detalle-Escritorio':        'WEB COMERCIAL CABECERA ESCRITORIO',
+    'Cabecera-Detalle-Movil':             'WEB COMERCIAL CABECERA MÓVIL',
+    'Carrusel-Vertical':                  'WEB COMERCIAL CARÁTULA CARRUSEL VERTICAL',
+    'Carrusel-Horizontal':                'WEB COMERCIAL CARÁTULA CARRUSEL HORIZONTAL',
+    'Cabecera-Slider-Escritorio':         'WEB COMERCIAL SLIDER HOME ESCRITORIO',
+    'Cabecera-Slider-Movil':              'WEB COMERCIAL SLIDER HOME MÓVIL',
+    'Cabecera-Slider-Mediano-Escritorio': 'WEB COMERCIAL CABECERA SLIDER MEDIANO ESCRITORIO',
+    'Slider-Mediano-Escritorio':          'WEB COMERCIAL SLIDER MEDIANO ESCRITORIO',
+    'Cabecera-Slider-Mediano-Movil':      'WEB COMERCIAL CABECERA SLIDER MEDIANO MÓVIL',
+    'Slider-Mediano-Movil':               'WEB COMERCIAL SLIDER MEDIANO MÓVIL',
+
+    // ── POLARIS (validado 2026-12-01) ────────────────────────
+    // Las pastillas no cambian.
+    'Background 16x6':      'POLARIS BACKGROUND 16:6',
+    'Portrait 2x3':         'POLARIS PORTRAIT ART 2:3',
+    'Landscape Art 16x9':   'POLARIS LANDSCAPE ART 16:9',
+    'Small Background 7x5': 'POLARIS SMALL BACKGROUND',
+
+    // ── TEXTOS (validado 2026-12-01) ─────────────────────────
+    'TEXTO HORIZONTAL': 'TEXTO HORIZONTAL',
+    'TEXTO VERTICAL':   'TEXTO VERTICAL',
+    'MUX4 TXT':         'BOB MUX4 TEXTO',
+    'MOVIL TXT':        'BOB SMARTPHONE MUX TEXTO',
+    'COM TITULO H':     'WEB COMERCIAL SLIDER TÍTULO',
+    'Tittle 1x1':       'POLARIS EXTRA 1:1',
+
+    // ── OTROS (validado 2026-12-01) ──────────────────────────
+    'XIAOMI BANNER':    'PARTNERS XIAOMI',
+  };
+  function fullName(name) { return NOMBRES_COMPLETOS[name] || null; }
+
   // Modalidades con nombres de formato largos: TODOS sus botones van a doble
   // ancho (2 por fila). Se hace por modalidad y no formato a formato porque
   // mezclar anchos deja la rejilla descuadrada; así todos los botones miden
   // igual y las filas quedan alineadas.
   //
-  // Caben de sobra: medido con la fuente real (Apercu Movistar 10px bold), un
-  // botón ancho deja 141 px útiles y la etiqueta más larga
-  // ("CAB. SLID. MED. ESCRIT.") necesita 117 px.
+  // Medido con la fuente real (Apercu Movistar 10px bold): un botón ancho deja
+  // 141 px útiles, unos 22–24 caracteres según las letras. La etiqueta más larga
+  // ("CAB. SLIDER MED. ESCRIT.", 24) cabe a 10 px; la que no quepa baja sola a
+  // 9 px (ver _ajustarPastillas), donde caben unos 25–27.
   const WIDE_MODALITIES = ['comercial', 'polaris'];
 
   // ── MODO IMAGEN BIG ───────────────────────────────────────
@@ -205,18 +307,49 @@ const Formats = (() => {
       }
       const label = displayLabel(formatName);
       btn.textContent = label;
-      // Si la etiqueta está abreviada, el nombre completo y el tamaño se ven al
-      // pasar el ratón (tooltip gestionado por ui.js vía [data-tooltip]).
-      if (label !== formatName) {
-        const s = State.formatSizes?.[formatName];
-        btn.dataset.tooltip = formatName + (s ? ' — ' + s.w + '×' + s.h + ' px' : '');
-      }
+      // Nombre completo al pasar el ratón (tooltip gestionado por ui.js vía
+      // [data-tooltip], en amarillo para las pastillas): el nombre oficial si
+      // ya lo tiene; si no, la clave interna cuando la etiqueta está abreviada.
+      // Una etiqueta que es la clave con palabras QUITADAS al final (WEB PUBLI →
+      // WEB) no es una abreviatura: es un nombre retirado, y enseñarlo en el
+      // tooltip lo resucitaría.
+      const retirado = formatName.startsWith(label + ' ');
+      const completo = fullName(formatName) || (label !== formatName && !retirado ? formatName : null);
+      if (completo) btn.dataset.tooltip = completo;
       btn.dataset.format = formatName;
       if (State.activeFormat === formatName) btn.classList.add('active');
       if (State.formatOk[formatName])        btn.classList.add('done');
       btn.addEventListener('click', () => setActiveFormat(formatName));
       grid.appendChild(btn);
     });
+    _ajustarPastillas();
+  }
+
+  // Las pastillas van a 10 px; solo la que no cabe baja a 9 px (clase
+  // .btn-format--ajustada). Se MIDE en vez de contar caracteres porque el ancho
+  // depende de las letras: "MOVIL MUX FONDO" tiene 15 y ya no cabía a 10 px.
+  // Se repite cada vez que cambia el ancho de la rejilla (p. ej. al volver de
+  // VER TODAS, donde el panel mide 0 y todo parecería desbordar).
+  function _ajustarPastillas() {
+    const grid = document.getElementById('formats-grid');
+    if (!grid) return;
+    grid.querySelectorAll('.btn-format').forEach(btn => {
+      btn.classList.remove('btn-format--ajustada');
+      if (btn.clientWidth > 0 && btn.scrollWidth > btn.clientWidth) {
+        btn.classList.add('btn-format--ajustada');
+      }
+    });
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    const _vigilar = () => {
+      const grid = document.getElementById('formats-grid');
+      if (grid) new ResizeObserver(_ajustarPastillas).observe(grid);
+      // Y al terminar de cargar la tipografía: medida con la de reserva, el
+      // ancho no es el real.
+      if (document.fonts) document.fonts.ready.then(_ajustarPastillas);
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', _vigilar);
+    else _vigilar();
   }
 
   // ── FORMATO ACTIVO ────────────────────────────────────────
@@ -957,7 +1090,7 @@ const Formats = (() => {
     if (p && typeof p.then === 'function') p.then(_done); else _done();
   }
 
-  return { init, setActiveFormat, toggleOk, getLayerParams, setLayerParam, resolveVisual, isVisualExclusive, setVisualExclusive, linkLayers, unlinkLayer, refreshGrid: _renderFormatGrid, getTextVariant, setTextVariant, getTextVariantOptions, displayLabel, getTextPair, propagateTextAttributes, isFanartFormat, fanartRoleVisibility, syncMaskAcrossFormats, recomputeMaskForFormat,
+  return { init, setActiveFormat, toggleOk, getLayerParams, setLayerParam, resolveVisual, isVisualExclusive, setVisualExclusive, linkLayers, unlinkLayer, refreshGrid: _renderFormatGrid, getTextVariant, setTextVariant, getTextVariantOptions, displayLabel, fullName, getTextPair, propagateTextAttributes, isFanartFormat, fanartRoleVisibility, syncMaskAcrossFormats, recomputeMaskForFormat,
     isBigMode,
     getActiveTitleForFormat, isActiveTitleForFormat,
     getGuides, hasGuides, areGuidesVisible, areGuidesLocked, isSnapEnabled,
