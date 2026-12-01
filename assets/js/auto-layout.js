@@ -3119,7 +3119,7 @@ const AutoLayout = (() => {
   //
   // Los que van aquí son los SEIS SLIDER —Cabecera Slider E/M, Cabecera Slider
   // Mediano E/M y Slider Mediano E/M—, que son los únicos que entregan el
-  // título como asset suelto (cabecera-slider-tt.png).
+  // título como asset suelto (…_wc-cab-slider-tt.png).
   //
   // Las coordenadas van en píxeles del formato y desde su esquina SUPERIOR
   // IZQUIERDA, que es lo que espera tituloFijoRect. El panel de coordenadas de

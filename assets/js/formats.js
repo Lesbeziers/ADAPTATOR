@@ -182,23 +182,21 @@ const Formats = (() => {
     'PERFIL':            'BOB PERFIL',
     'TÍTULO FICHA':      'BOB TÍTULO FICHA',
 
-    // ── COMERCIAL (validado 2026-11-30) ─────────────────────
-    // En mayúsculas y minúsculas tal como los dio el diseñador; el título
-    // sobre el lienzo los pasa a mayúsculas por CSS.
-    'Mosaico-Horizontal':                 'Mosaico Horizontal',
-    'Mosaico-Vertical':                   'Mosaico Vertical',
-    'Modulo-Escritorio':                  'Módulo Escritorio',
-    'Modulo-Movil':                       'Módulo Móvil',
-    'Cabecera-Detalle-Escritorio':        'Cabecera Detalle Escritorio',
-    'Cabecera-Detalle-Movil':             'Cabecera Detalle Móvil',
-    'Carrusel-Vertical':                  'Carrusel Vertical',
-    'Carrusel-Horizontal':                'Carrusel Horizontal',
-    'Cabecera-Slider-Escritorio':         'Cabecera Slider Escritorio',
-    'Cabecera-Slider-Movil':              'Cabecera Slider Móvil',
-    'Cabecera-Slider-Mediano-Escritorio': 'Cabecera Slider Mediano Escritorio',
-    'Slider-Mediano-Escritorio':          'Slider Mediano Escritorio',
-    'Cabecera-Slider-Mediano-Movil':      'Cabecera Slider Mediano Móvil',
-    'Slider-Mediano-Movil':               'Slider Mediano Móvil',
+    // ── COMERCIAL (corregido por el diseñador 2026-12-01) ───
+    'Mosaico-Horizontal':                 'WEB COMERCIAL MOSAICO PIEZA HORIZONTAL',
+    'Mosaico-Vertical':                   'WEB COMERCIAL MOSAICO PIEZA VERTICAL',
+    'Modulo-Escritorio':                  'WEB COMERCIAL MÓDULO DESTACADO ESCRITORIO',
+    'Modulo-Movil':                       'WEB COMERCIAL MÓDULO DESTACADO MÓVIL',
+    'Cabecera-Detalle-Escritorio':        'WEB COMERCIAL CABECERA ESCRITORIO',
+    'Cabecera-Detalle-Movil':             'WEB COMERCIAL CABECERA MÓVIL',
+    'Carrusel-Vertical':                  'WEB COMERCIAL CARÁTULA CARRUSEL VERTICAL',
+    'Carrusel-Horizontal':                'WEB COMERCIAL CARÁTULA CARRUSEL HORIZONTAL',
+    'Cabecera-Slider-Escritorio':         'WEB COMERCIAL SLIDER HOME ESCRITORIO',
+    'Cabecera-Slider-Movil':              'WEB COMERCIAL SLIDER HOME MÓVIL',
+    'Cabecera-Slider-Mediano-Escritorio': 'WEB COMERCIAL CABECERA SLIDER MEDIANO ESCRITORIO',
+    'Slider-Mediano-Escritorio':          'WEB COMERCIAL SLIDER MEDIANO ESCRITORIO',
+    'Cabecera-Slider-Mediano-Movil':      'WEB COMERCIAL CABECERA SLIDER MEDIANO MÓVIL',
+    'Slider-Mediano-Movil':               'WEB COMERCIAL SLIDER MEDIANO MÓVIL',
 
     // ── POLARIS (validado 2026-12-01) ────────────────────────
     // Las pastillas no cambian.

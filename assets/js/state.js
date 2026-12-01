@@ -170,7 +170,7 @@ const State = {
     // COM TITULO H — asset de título del pack COMERCIAL. Tamaño CONFIRMADO por
     // los diseñadores (2026-10-29) mirando un pack ya exportado de una serie
     // hecha de forma tradicional. Es el tamaño de ENTREGA, y por tanto también
-    // el de exportación, y se entrega con el nombre 'cabecera-slider-tt'.
+    // el de exportación, y se entrega como 'wc-cab-slider-tt'.
     // Ese "formato" no existe como pieza: ES este título, y estaba duplicado.
     'COM TITULO H':     { w: 1156, h: 348,  maxMB: 0.6  },
     // Tittle 1x1 — título de POLARIS. Lienzo maestro: su composición viaja a
