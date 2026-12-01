@@ -84,9 +84,11 @@ const Formats = (() => {
   // ── ETIQUETAS VISIBLES ────────────────────────────────────
   // Nombre que ve el usuario. La clave INTERNA del formato no cambia (evita romper refs).
   const DISPLAY_LABELS = {
-    'MOVIL TXT': 'Smartphone TEXT',
-    'MUX4 TXT':  'MUX4 TEXT',
-    'COM TITULO H': 'COM. TÍTULO H',
+    // ── TEXTOS (validado 2026-12-01) ─────────────────────────
+    'MOVIL TXT':    'SMARTPHONE TEXTO',
+    'MUX4 TXT':     'MUX4 TEXTO',
+    'COM TITULO H': 'WC SLIDER TÍTULO',
+    'Tittle 1x1':   'TITLE 1x1',
     // Sin la coletilla "PUBLI" desde el 2026-11-30, a petición del diseñador.
     'WEB PUBLI': 'WEB',
     'WOW PUBLI': 'WOW',
@@ -128,8 +130,8 @@ const Formats = (() => {
     'Slider-Mediano-Movil':               'SLIDER MED. MÓVIL',
 
     // ── POLARIS ──────────────────────────────────────────────
-    // "Tittle" con doble t A PROPÓSITO: así viene en la especificación.
-    'Tittle 1x1':           'TITTLE 1x1',
+    // La clave interna "Tittle 1x1" lleva doble t porque así venía en la
+    // especificación; el nombre visible (en TEXTOS, arriba) ya va con una.
     'Background 16x6':      'BACKGROUND 16x6',
     'Portrait 2x3':         'PORTRAIT 2x3',
     'Landscape Art 16x9':   'LANDSCAPE ART 16x9',
@@ -201,6 +203,14 @@ const Formats = (() => {
     'Portrait 2x3':         'POLARIS PORTRAIT ART 2:3',
     'Landscape Art 16x9':   'POLARIS LANDSCAPE ART 16:9',
     'Small Background 7x5': 'POLARIS SMALL BACKGROUND',
+
+    // ── TEXTOS (validado 2026-12-01) ─────────────────────────
+    'TEXTO HORIZONTAL': 'TEXTO HORIZONTAL',
+    'TEXTO VERTICAL':   'TEXTO VERTICAL',
+    'MUX4 TXT':         'BOB MUX4 TEXTO',
+    'MOVIL TXT':        'BOB SMARTPHONE MUX TEXTO',
+    'COM TITULO H':     'WEB COMERCIAL SLIDER TÍTULO',
+    'Tittle 1x1':       'POLARIS EXTRA 1:1',
   };
   function fullName(name) { return NOMBRES_COMPLETOS[name] || null; }
 
