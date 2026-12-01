@@ -194,6 +194,13 @@ const Formats = (() => {
     'Slider-Mediano-Escritorio':          'Slider Mediano Escritorio',
     'Cabecera-Slider-Mediano-Movil':      'Cabecera Slider Mediano Móvil',
     'Slider-Mediano-Movil':               'Slider Mediano Móvil',
+
+    // ── POLARIS (validado 2026-12-01) ────────────────────────
+    // Las pastillas no cambian.
+    'Background 16x6':      'POLARIS BACKGROUND 16:6',
+    'Portrait 2x3':         'POLARIS PORTRAIT ART 2:3',
+    'Landscape Art 16x9':   'POLARIS LANDSCAPE ART 16:9',
+    'Small Background 7x5': 'POLARIS SMALL BACKGROUND',
   };
   function fullName(name) { return NOMBRES_COMPLETOS[name] || null; }
 
