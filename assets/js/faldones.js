@@ -92,7 +92,26 @@ const Faldones = (() => {
                          'pointer-events:none;user-select:none;z-index:7900;';
       lienzo.appendChild(el);
     }
-    if (el.getAttribute('src') !== s) el.setAttribute('src', s);
+    if (el.getAttribute('src') !== s) {
+      // Al cambiar de formato, el <img> seguía mostrando el faldón ANTERIOR
+      // estirado al tamaño del nuevo hasta que cargaba el bueno (medio segundo
+      // de faldón deformado). Se oculta hasta que el nuevo está decodificado.
+      el.style.visibility = 'hidden';
+      el.onload = () => { if (el.getAttribute('src') === s) el.style.visibility = ''; };
+      el.setAttribute('src', s);
+      if (el.complete && el.naturalWidth) el.style.visibility = '';
+    }
+    _precargar();
+  }
+
+  // Precarga los faldones de AFILIACIONES del precio activo, para que al pasar
+  // de un formato a otro el nuevo aparezca al instante y no tras medio segundo.
+  let _precargado = null;
+  function _precargar() {
+    const p = precio();
+    if (_precargado === p || typeof AFILIACIONES === 'undefined') return;
+    _precargado = p;
+    AFILIACIONES.forEach(f => _img(src(f.id)));
   }
 
   // Interruptor de precio del panel de Modalidades (solo en AFILIACIONES).
