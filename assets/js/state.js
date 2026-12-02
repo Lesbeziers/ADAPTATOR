@@ -403,6 +403,15 @@ const State = {
         'COM TITULO H', 'Tittle 1x1'
       ]
     },
+    // Orden (2026-12-02): TEXTOS arriba, OTROS al final y el resto por orden
+    // ALFABÉTICO del nombre visible. Si se renombra o se añade una modalidad,
+    // recolocarla aquí.
+    {
+      // Lista y orden: tabla AFILIACIONES.
+      id: 'afiliaciones',
+      label: 'Afiliaciones',
+      formats: AFILIACIONES.map(f => f.id)
+    },
     {
       // El id NO cambia (va guardado en los proyectos): solo el nombre visible.
       id: 'dispositivos',
@@ -431,6 +440,16 @@ const State = {
       ]
     },
     {
+      // El id NO debe cambiar: se guarda en los proyectos (activeModality).
+      // El nombre visible sí puede: puede acabar llamándose BOB.
+      id: 'polaris',
+      label: 'Polaris',
+      formats: [
+        'Background 16x6', 'Portrait 2x3',
+        'Landscape Art 16x9', 'Small Background 7x5'
+      ]
+    },
+    {
       // El id NO cambia (va guardado en los proyectos): solo el nombre visible.
       id: 'comercial',
       label: 'Web Comercial',
@@ -443,22 +462,6 @@ const State = {
         'Cabecera-Slider-Mediano-Escritorio', 'Slider-Mediano-Escritorio',
         'Cabecera-Slider-Mediano-Movil', 'Slider-Mediano-Movil'
       ]
-    },
-    {
-      // El id NO debe cambiar: se guarda en los proyectos (activeModality).
-      // El nombre visible sí puede: puede acabar llamándose BOB.
-      id: 'polaris',
-      label: 'Polaris',
-      formats: [
-        'Background 16x6', 'Portrait 2x3',
-        'Landscape Art 16x9', 'Small Background 7x5'
-      ]
-    },
-    {
-      // Lista y orden: tabla AFILIACIONES.
-      id: 'afiliaciones',
-      label: 'Afiliaciones',
-      formats: AFILIACIONES.map(f => f.id)
     },
     {
       id: 'otros',
