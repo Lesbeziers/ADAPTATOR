@@ -1583,6 +1583,8 @@ const Canvas = (() => {
 
     _renderPastilla();
     _renderPastillaFreemium();
+    // Faldón de AFILIACIONES: encima de todo, bloqueado (faldones.js).
+    if (typeof Faldones !== 'undefined') Faldones.renderEditor(_lienzo);
 
     const selLayer = State.layers.find(l => l.id === State.selectedLayerId);
     if (State.selectedLayerId && State.activeFormat &&

@@ -73,6 +73,11 @@ const Export = (() => {
     'Portrait 2x3':       { suffix: 'POLARIS-PORTRAIT-ART-2X3',      type: 'jpg', maxMB: 100 },
     'Landscape Art 16x9': { suffix: 'POLARIS-LANDSCAPE-ART-16X9',    type: 'jpg', maxMB: 100 },
     'Small Background 7x5': { suffix: 'POLARIS-BACKGROUND-7X5',        type: 'jpg', maxMB: 100 },
+
+    // ── AFILIACIONES (tabla AFILIACIONES, state.js) ──
+    // El nombre del formato en el archivo es su id. Regla general (MAYÚSCULAS,
+    // no la de COMERCIAL). Sin peso máximo. El faldón lo añade Faldones.pintar.
+    ...Object.fromEntries(AFILIACIONES.map(f => [f.id, { suffix: f.id, type: 'jpg', maxMB: 100 }])),
   };
 
   // Formatos con capa de sistema 'mockup' real (no zona de seguridad).
@@ -472,6 +477,9 @@ const Export = (() => {
     if (moldura && formatName === 'FANART MOD N' && _isLayerVisible(moldura, formatName)) {
       await _drawLayer(ctx, moldura, formatName, W, H);
     }
+
+    // Faldón de AFILIACIONES: lo último, encima de todo (faldones.js).
+    if (typeof Faldones !== 'undefined') await Faldones.pintar(ctx, formatName, W, H);
 
     // ── DOWNSAMPLE al tamaño nativo ───────────────────────
     // Crear lienzo final a resolución nativa y reducir el supersampled con interpolación high quality.

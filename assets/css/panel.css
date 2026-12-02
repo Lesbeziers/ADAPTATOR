@@ -106,6 +106,39 @@
   margin-top: 8px;
 }
 
+/* Interruptor de precio de AFILIACIONES (faldones.js), sobre las pastillas */
+#precio-afiliacion {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+}
+.precio-afiliacion-label {
+  flex: 0 0 auto;
+  margin-right: 6px;
+  font-family: var(--font);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #777;
+}
+.btn-precio {
+  flex: 1 1 0;
+  height: 26px;
+  background: #222222;
+  border: 1px solid #333333;
+  border-radius: 2px;
+  color: #999;
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 0.12s, border-color 0.12s, background 0.12s;
+}
+.btn-precio:hover  { color: var(--col-text); border-color: #555; background: #2a2a2a; }
+.btn-precio.active { background: #2a2a2a; border-color: var(--col-yellow); color: var(--col-yellow); }
+
 /* Botón normal: ocupa 2 de 6 columnas → 3 por fila */
 .btn-format {
   grid-column: span 2;

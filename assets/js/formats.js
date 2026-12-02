@@ -139,6 +139,9 @@ const Formats = (() => {
     'Portrait 2x3':         'PORTRAIT 2x3',
     'Landscape Art 16x9':   'LANDSCAPE ART 16x9',
     'Small Background 7x5': 'SMALL BACKGROUND 7x5',
+
+    // ── AFILIACIONES: `corto` de la tabla AFILIACIONES (state.js) ──
+    ...Object.fromEntries(AFILIACIONES.map(f => [f.id, f.corto])),
   };
   function displayLabel(name) { return DISPLAY_LABELS[name] || name; }
 
@@ -215,6 +218,9 @@ const Formats = (() => {
 
     // ── OTROS (validado 2026-12-01) ──────────────────────────
     'XIAOMI BANNER':    'PARTNERS XIAOMI',
+
+    // ── AFILIACIONES: `largo` de la tabla AFILIACIONES (state.js) ──
+    ...Object.fromEntries(AFILIACIONES.map(f => [f.id, f.largo])),
   };
   function fullName(name) { return NOMBRES_COMPLETOS[name] || null; }
 
@@ -227,7 +233,7 @@ const Formats = (() => {
   // 141 px útiles, unos 22–24 caracteres según las letras. La etiqueta más larga
   // ("CAB. SLIDER MED. ESCRIT.", 24) cabe a 10 px; la que no quepa baja sola a
   // 9 px (ver _ajustarPastillas), donde caben unos 25–27.
-  const WIDE_MODALITIES = ['comercial', 'polaris'];
+  const WIDE_MODALITIES = ['comercial', 'polaris', 'afiliaciones'];
 
   // ── MODO IMAGEN BIG ───────────────────────────────────────
   // Hay formatos que NO se pueden producir a partir de una creatividad plana,
@@ -279,6 +285,7 @@ const Formats = (() => {
     if (!grid) return;
     grid.innerHTML = '';
 
+    _renderSelectorPrecio(grid);
     if (!State.activeModality) return;
 
     const modality = State.modalities.find(m => m.id === State.activeModality);
@@ -323,6 +330,25 @@ const Formats = (() => {
       grid.appendChild(btn);
     });
     _ajustarPastillas();
+  }
+
+  // Interruptor de precio de AFILIACIONES, entre el desplegable y las pastillas.
+  // Solo existe en esa modalidad: el precio es uno por proyecto y cambia el
+  // faldón de todos sus formatos a la vez (faldones.js).
+  function _renderSelectorPrecio(grid) {
+    let box = document.getElementById('precio-afiliacion');
+    if (State.activeModality !== 'afiliaciones' || typeof Faldones === 'undefined') {
+      if (box) box.remove();
+      return;
+    }
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'precio-afiliacion';
+      grid.parentNode.insertBefore(box, grid);
+    }
+    Faldones.renderSelector(box, () => {
+      if (typeof Canvas !== 'undefined') Canvas.render();
+    });
   }
 
   // Las pastillas van a 10 px; solo la que no cabe baja a 9 px (clase
