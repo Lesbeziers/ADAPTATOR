@@ -232,6 +232,7 @@ const Project = (() => {
       projectName:       State.projectName || 'Sin título',
       activeModality:    State.activeModality,
       activeFormat:      State.activeFormat,
+      precioAfiliacion:  State.precioAfiliacion,
       formatOk:          State.formatOk          || {},
       formatParams:      _scrubSyntheticFormats(State.formatParams),
       formatMaskEnabled: State.formatMaskEnabled  || {},
@@ -596,6 +597,7 @@ const Project = (() => {
     State.projectName    = data.projectName    ?? 'Sin título';
     State.activeModality = data.activeModality ?? null;
     State.activeFormat   = data.activeFormat   ?? null;
+    State.precioAfiliacion = data.precioAfiliacion ?? '999';
     // Proyectos de antes de la reorganización del 2026-11-30: Módulos Dobles + N
     // se fundió en BOB (id 'dispositivos') y PERFIL pasó de Otros a BOB. La
     // modalidad guardada puede no existir ya o no contener el formato activo:

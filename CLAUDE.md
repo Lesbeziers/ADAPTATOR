@@ -1,6 +1,6 @@
 # Adaptator
 
-Herramienta interna de Movistar+ que adapta grafismo audiovisual a ~54 formatos de
+Herramienta interna de Movistar+ que adapta grafismo audiovisual a ~73 formatos de
 entrega. El diseñador aporta los assets, la herramienta los automaquetea formato a
 formato y exporta. Es **determinista a propósito**: siempre deja margen a la
 intervención humana, nunca intenta adivinar.
@@ -14,7 +14,7 @@ con los assets de la tarea ya cargados, asigna roles y autorecorta.
 `index.html`, sin bundler, sin npm. **El fuente ES el artefacto desplegable**: lo que
 se edita es exactamente lo que sirve GitHub Pages. No hay build que olvidar.
 
-El orden de los 25 scripts en `index.html` importa (`state.js` primero, `app.js` casi
+El orden de los scripts en `index.html` importa (`state.js` primero, `app.js` casi
 al final). Si añades un fichero, va en ese orden, no al final por comodidad.
 
 | Fichero | Papel |
@@ -27,6 +27,7 @@ al final). Si añades un fichero, va en ese orden, no al final por comodidad.
 | `assets/js/canvas.js` | Pintado y edición en viewport |
 | `assets/js/export.js` | Exportación: entregable + `_MOCKUP` aparte |
 | `assets/js/composicion.js` | Composiciones (p. ej. `COM. TITULO H`) |
+| `assets/js/faldones.js` | Faldón comercial de AFILIACIONES y su precio |
 | `assets/js/import-psd.js` + `ag-psd.js` | Carga de PSD |
 
 ## Convenciones que NO son evidentes
@@ -148,6 +149,21 @@ rompecachés y comprobar marcadores (número de formatos en `BIG_LAYOUT`, bandas
 ausencia de código que se quitó), y que coincida byte a byte con `main`.
 
 URL pública: https://lesbeziers.github.io/ADAPTATOR/
+
+## Afiliaciones y su faldón
+
+Modalidad de 19 formatos (2026-12-02). Todo sale de **una sola tabla**,
+`AFILIACIONES` (`state.js`): tamaño, pastilla, nombre completo, nombre de
+exportación (es el `id`, fijado por los peticionarios) y faldón.
+
+Cada formato lleva encima de todo un **faldón comercial** (`faldones.js`): un PNG
+del tamaño exacto de la pieza, transparente salvo el faldón, en
+`assets/img/faldones/`. Se pinta en (0,0) a tamaño completo en el editor, en VER
+TODAS y en lo exportado; está **bloqueado** (los clics lo atraviesan). El precio
+(9,99 / 4,99) es **uno por proyecto** (`State.precioAfiliacion`) y se elige en el
+panel de Modalidades. Rediseñar el faldón = sustituir los PNG con el mismo nombre.
+
+Pendiente: zonas `_TRAD` y `BIG_LAYOUT` de los 19 formatos, con el diseñador.
 
 ## Modo de fallo recurrente
 

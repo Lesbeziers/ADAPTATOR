@@ -105,10 +105,63 @@ function varianteExclusivaDe(l) {
   return e ? e.variante : null;
 }
 
+// ── AFILIACIONES: UNA SOLA TABLA (2026-12-02) ─────────────────
+// Los 19 formatos de Afiliaciones, tal como los pasó el diseñador. De aquí
+// salen el tamaño (State.formatSizes), la lista de la modalidad, la pastilla
+// (`corto`), el nombre completo (`largo`), la exportación y el faldón. Añadir o
+// cambiar un formato es tocar SOLO esta tabla.
+//  · `id`: clave interna (va en los proyectos, no cambiarla) = nombre del
+//    formato en el archivo exportado, que fijan los peticionarios.
+//  · `faldon`: prefijo del PNG en assets/img/faldones/. Con `precio`, el
+//    archivo lleva detrás el precio del proyecto (999 / 499); sin precio
+//    (NATIVE ADS) es un único PNG sin número.
+const AFILIACIONES = [
+  { id: 'AF-NOT-PUSH-ANDROID-1000X500', w: 1000,  h: 500,   precio: true,  faldon: 'FALDON_PUSH_ANDROID_',
+    corto: 'NOTIF. PUSH ANDROID', largo: 'AFILIACIÓN NOTIFICACIONES PUSH ANDROID 1000x500' },
+  { id: 'AF-NOT-PUSH-IOS-1000X1000',    w: 1000,  h: 1000,  precio: true,  faldon: 'FALDON_PUSH_IOS_',
+    corto: 'NOTIF. PUSH IOS', largo: 'AFILIACIÓN NOTIFICACIONES PUSH IOS 1000x1000' },
+  { id: 'AF-NATIVE-ADS',                w: 1000,  h: 600,   precio: false, faldon: 'FALDON_NATIVEADS',
+    corto: 'NATIVE ADS', largo: 'AFILIACIÓN NATIVE ADS' },
+  { id: 'AF-CARTELA-JUST-WATCH',        w: 332,   h: 472,   precio: true,  faldon: 'FALDON_CARTELA_JUST_WATCH_',
+    corto: 'CARTELA JUST WATCH', largo: 'AFILIACIÓN CARTELA JUST WATCH' },
+  { id: 'AF-MODULO-16-9',               w: 1920,  h: 1080,  precio: true,  faldon: 'FALDON_MODULO_16-9_',
+    corto: 'MÓDULO 16:9', largo: 'AFILIACIÓN MÓDULO 16:9' },
+  { id: 'AF-DIFOOSION-300X250',         w: 300,   h: 250,   precio: true,  faldon: 'FALDON_DIFOOSION_',
+    corto: 'BANNER DIFOOSION', largo: 'AFILIACIÓN DIFOOSION 300x250' },
+  { id: 'AF-BANNER-728X90',             w: 728,   h: 90,    precio: true,  faldon: 'FALDON_BANNER_728X90_',
+    corto: 'BANNER 728x90', largo: 'AFILIACIÓN BANNER 728x90' },
+  { id: 'AF-BANNER-468X60',             w: 468,   h: 60,    precio: true,  faldon: 'FALDON_BANNER_468X60_',
+    corto: 'BANNER 468x60', largo: 'AFILIACIÓN BANNER 468x60' },
+  { id: 'AF-BANNER-320X100',            w: 320,   h: 100,   precio: true,  faldon: 'FALDON_BANNER_320X100_',
+    corto: 'BANNER 320x100', largo: 'AFILIACIÓN BANNER 320x100' },
+  { id: 'AF-BANNER-300X600',            w: 300,   h: 600,   precio: true,  faldon: 'FALDON_BANNER_300X600_',
+    corto: 'BANNER 300x600', largo: 'AFILIACIÓN BANNER 300x600' },
+  { id: 'AF-BANNER-300X250',            w: 300,   h: 250,   precio: true,  faldon: 'FALDON_BANNER_300X250_',
+    corto: 'BANNER 300x250', largo: 'AFILIACIÓN BANNER 300x250' },
+  { id: 'AF-BANNER-250X250',            w: 250,   h: 250,   precio: true,  faldon: 'FALDON_BANNER_250X250_',
+    corto: 'BANNER 250x250', largo: 'AFILIACIÓN BANNER 250x250' },
+  { id: 'AF-BANNER-120X600',            w: 120,   h: 600,   precio: true,  faldon: 'FALDON_BANNER_120X600_',
+    corto: 'BANNER 120x600', largo: 'AFILIACIÓN BANNER 120x600' },
+  { id: 'AF-1X1-1067X1067',             w: 1067,  h: 1067,  precio: true,  faldon: 'FALDON_1X1_1067X1067_',
+    corto: '1:1 1067x1067', largo: 'AFILIACIÓN 1:1 1067x1067' },
+  { id: 'AF-BANNER-640X100',            w: 640,   h: 100,   precio: true,  faldon: 'FALDON_BANNER_640X100_',
+    corto: 'BANNER 640x100', largo: 'AFILIACIÓN BANNER 640x100' },
+  { id: 'AF-PUSH-640X360',              w: 640,   h: 360,   precio: true,  faldon: 'FALDON_PUSH_640X360_',
+    corto: 'PUSH 640x360', largo: 'AFILIACIÓN PUSH 640x360' },
+  { id: 'AF-INAPP-1200X1200',           w: 1200,  h: 1200,  precio: true,  faldon: 'FALDON_INAPP_1200X1200_',
+    corto: 'IN-APP 1200x1200', largo: 'AFILIACIÓN IN-APP 1200x1200' },
+  { id: 'AF-STORIES-1080X1920',         w: 1080,  h: 1920,  precio: true,  faldon: 'FALDON_STORIES_1080X1920_',
+    corto: 'STORIES 1080x1920', largo: 'AFILIACIÓN STORIES 1080x1920' },
+  { id: 'AF-1X1-1080X1080',             w: 1080,  h: 1080,  precio: true,  faldon: 'FALDON_1X1_1080X1080_',
+    corto: '1:1 1080x1080', largo: 'AFILIACIÓN 1:1 1080x1080' },
+];
+
 const State = {
 
   view: 'editor',
   activeModality: null,
+  // Precio del faldón de AFILIACIONES, uno por proyecto: '999' o '499'.
+  precioAfiliacion: '999',
   activeFormat: null,
   selectedLayerId: null,
   selectedLayerIds: [],
@@ -221,6 +274,9 @@ const State = {
     'Portrait 2x3':         { w: 1440, h: 2160, maxMB: 100 },
     'Landscape Art 16x9':   { w: 3840, h: 2160, maxMB: 100 },
     'Small Background 7x5': { w: 1512, h: 1080, maxMB: 100 },
+
+    // ── AFILIACIONES (tabla AFILIACIONES, arriba). Sin peso máximo. ──
+    ...Object.fromEntries(AFILIACIONES.map(f => [f.id, { w: f.w, h: f.h, maxMB: 100 }])),
   },
 
   // ── MAQUETACIÓN AUTOMÁTICA ───────────────────────────────
@@ -397,6 +453,12 @@ const State = {
         'Background 16x6', 'Portrait 2x3',
         'Landscape Art 16x9', 'Small Background 7x5'
       ]
+    },
+    {
+      // Lista y orden: tabla AFILIACIONES.
+      id: 'afiliaciones',
+      label: 'Afiliaciones',
+      formats: AFILIACIONES.map(f => f.id)
     },
     {
       id: 'otros',

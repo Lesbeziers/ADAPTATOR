@@ -222,6 +222,8 @@ var VerTodas = (() => {
       await _drawLayer(ctx, moldura, formatName, W, H);
     }
 
+    // Faldón de AFILIACIONES: lo último, encima de todo (faldones.js).
+    if (typeof Faldones !== 'undefined') await Faldones.pintar(ctx, formatName, W, H);
   }
 
   function _isLayerVisible(layer, formatName) {
